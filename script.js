@@ -2,7 +2,7 @@
   "use strict";
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const STORAGE = { tasks: "lifeos_tasks_v1", notes: "lifeos_notes_v1", focus: "lifeos_focus_v1", theme: "lifeos_theme_v1" };
+  const STORAGE = { tasks: "lifeos_tasks_v1", notes: "lifeos_notes_v1", focus: "lifeos_focus_v1", theme: "lifeos_theme_v1", accent: "lifeos_accent_v1" };
   const todayKey = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
   const safeLoad = (key, fallback) => { try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; } catch { return fallback; } };
   const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { toast("Browser tidak bisa menyimpan data. Coba kosongkan penyimpanan."); } };
@@ -32,12 +32,12 @@
   function todayFocus() { const key = todayKey(); if (!focusData[key]) focusData[key] = { sessions: 0, minutes: 0 }; return focusData[key]; }
   function getGreeting() {
     const hour = new Date().getHours();
-    return hour < 11 ? "Good morning" : hour < 15 ? "Good afternoon" : hour < 19 ? "Good evening" : "Good night";
+    return hour < 11 ? "Selamat pagi" : hour < 15 ? "Selamat siang" : hour < 19 ? "Selamat sore" : "Selamat malam";
   }
   function updateDateLabels() {
     const now = new Date();
-    $("#topDate").textContent = new Intl.DateTimeFormat("en-US", { weekday:"short", month:"short", day:"2-digit" }).format(now).toUpperCase();
-    $("#heroDate").textContent = new Intl.DateTimeFormat("en-US", { weekday:"short", month:"long", day:"numeric" }).format(now).toUpperCase();
+    $("#topDate").textContent = new Intl.DateTimeFormat("id-ID", { weekday:"short", month:"short", day:"2-digit" }).format(now).toUpperCase();
+    $("#heroDate").textContent = new Intl.DateTimeFormat("id-ID", { weekday:"long", month:"long", day:"numeric" }).format(now).toUpperCase();
     $("#greetingTitle").innerHTML = `${getGreeting()}<span class="title-period">.</span>`;
     document.title = "LifeOS — " + new Intl.DateTimeFormat("id-ID", { day:"numeric", month:"long" }).format(now);
   }
@@ -99,21 +99,35 @@
   }
   function renderCalendar() {
     const year = currentMonth.getFullYear(), month = currentMonth.getMonth();
-    $("#calendarMonth").textContent = new Intl.DateTimeFormat("en-US", { month:"long", year:"numeric" }).format(currentMonth);
+    $("#calendarMonth").textContent = new Intl.DateTimeFormat("id-ID", { month:"long", year:"numeric" }).format(currentMonth);
     const firstDay = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const today = todayKey();
     const dueDates = new Set(tasks.filter(t => t.due && !t.done).map(t => t.due));
-    const names = ["SU","MO","TU","WE","TH","FR","SA"];
+    const names = ["Min","Sen","Sel","Rab","Kam","Jum","Sab"];
     let html = names.map(n => `<div class="calendar-day-name">${n}</div>`).join("");
     for (let i=0; i<firstDay; i++) html += `<div class="calendar-day empty"></div>`;
     for (let day=1; day<=daysInMonth; day++) {
       const key = `${year}-${String(month+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
       const classes = ["calendar-day", key === today ? "today" : "", dueDates.has(key) ? "has-task" : ""].filter(Boolean).join(" ");
-      html += `<div class="${classes}" title="${dueDates.has(key) ? "Ada tugas dengan tenggat" : ""}">${day}</div>`;
+      html += `<button type="button" class="${classes}" data-calendar-date="${key}" aria-label="${day} ${new Intl.DateTimeFormat("id-ID",{month:"long"}).format(currentMonth)}${dueDates.has(key) ? ", ada tugas" : ""}" title="${dueDates.has(key) ? "Ada tugas dengan tenggat" : "Pilih tanggal"}">${day}</button>`;
     }
     $("#calendarGrid").innerHTML = html;
   }
+  function handleCalendarDateClick(event) {
+    const dayButton = event.target.closest("[data-calendar-date]");
+    if (!dayButton) return;
+    const selectedDate = dayButton.dataset.calendarDate;
+    const dueTasks = tasks.filter(task => task.due === selectedDate && !task.done);
+    if (dueTasks.length) {
+      toast(`${dueTasks.length} tugas: ${dueTasks.map(task => task.title).join(", ")}`, "•");
+      return;
+    }
+    openTaskDialog();
+    $("#taskDueInput").value = selectedDate;
+    toast("Tanggal target sudah dipilih. Tambahkan nama tugas.", "＋");
+  }
+
   function openTaskDialog(task = null) {
     $("#taskForm").reset();
     $("#taskIdInput").value = task?.id || "";
@@ -243,7 +257,15 @@
   function setTheme(light) {
     document.body.classList.toggle("light-mode", light);
     $("#themeButton").textContent = light ? "☾" : "☼";
+    $("#themeButton").setAttribute("aria-label", light ? "Aktifkan mode gelap" : "Aktifkan mode terang");
     save(STORAGE.theme, light ? "light" : "dark");
+  }
+  function setAccent(accent) {
+    const allowed = ["cyan", "blue", "violet", "mint"];
+    const chosen = allowed.includes(accent) ? accent : "cyan";
+    document.body.dataset.accent = chosen;
+    $("#accentSelect").value = chosen;
+    save(STORAGE.accent, chosen);
   }
   function resetAll() {
     if (!window.confirm("Hapus semua tugas, catatan, dan statistik fokus dari browser ini?")) return;
@@ -265,6 +287,7 @@
   $("#fullTaskList").addEventListener("click", handleTaskAction);
   $("#taskFilter").addEventListener("change", renderTasks);
   $("#taskSearch").addEventListener("input", renderTasks);
+  $("#calendarGrid").addEventListener("click", handleCalendarDateClick);
   $("#prevMonth").addEventListener("click", () => { currentMonth.setMonth(currentMonth.getMonth()-1); renderCalendar(); });
   $("#nextMonth").addEventListener("click", () => { currentMonth.setMonth(currentMonth.getMonth()+1); renderCalendar(); });
   $("#saveNoteButton").addEventListener("click", saveNote);
@@ -275,6 +298,7 @@
   $("#timerStart").addEventListener("click", () => running ? pauseTimer() : startTimer());
   $("#timerReset").addEventListener("click", () => { pauseTimer(false); timerRemaining = selectedMinutes * 60; updateTimerDisplay(); $("#timerStatus").innerHTML = "<i></i> READY WHEN YOU ARE"; toast("Timer direset.", "↻"); });
   $("#themeButton").addEventListener("click", () => setTheme(!document.body.classList.contains("light-mode")));
+  $("#accentSelect").addEventListener("change", event => setAccent(event.target.value));
   $("#greetingButton").addEventListener("click", () => toast(`${getGreeting()}! Siap bikin hari ini produktif?`, "✳"));
   $("#resetButton").addEventListener("click", resetAll);
   $("#taskDialog").addEventListener("click", event => { if (event.target === $("#taskDialog")) closeTaskDialog(); });
@@ -287,5 +311,6 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden && running) tickTimer(); });
   updateDateLabels();
   setTheme(safeLoad(STORAGE.theme, "dark") === "light");
+  setAccent(safeLoad(STORAGE.accent, "cyan"));
   renderTasks(); renderNotes(); updateFocusStats(); renderCalendar(); updateTimerDisplay();
 })();
