@@ -150,3 +150,455 @@ body.light-mode .accent-select { background:#f2f8fd; color:#193b5b; }
 button, a, input, select, textarea { -webkit-tap-highlight-color:transparent; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:3px solid var(--cyan); outline-offset:3px; }
 @media(max-width:680px) { .accent-select { max-width:88px; min-width:78px; font-size:10px; padding:7px 5px; } body { font-size:15px; } .nav-link { font-size:11px; min-height:56px; } .calendar-day { min-height:34px; } }
+
+
+/* =========================================
+   LIFEOS - PASTEL COLORFUL THEME
+   Original branding and functions preserved
+========================================= */
+
+:root {
+  --cyan: #8bd3f7;
+  --blue: #9bafff;
+  --violet: #d0a8f5;
+  --green: #9ce6c5;
+  --pink: #ffacd1;
+  --peach: #ffc9a9;
+}
+
+/* Background */
+body {
+  background:
+    radial-gradient(ellipse at 10% 10%, #d8c5ff20, transparent 35%),
+    radial-gradient(ellipse at 90% 15%, #ffb8d520, transparent 35%),
+    radial-gradient(ellipse at 50% 100%, #a8e8e020, transparent 40%),
+    linear-gradient(140deg, #111a32, #19213c 60%, #20213e);
+}
+
+.ambient-one { background: #ffacd1; opacity: .18; }
+.ambient-two { background: #b9a4ff; opacity: .17; }
+
+/* Branding */
+.brand-accent { color: #ffacd1; }
+.brand-mark span:nth-child(1) { background: #ffacd1; }
+.brand-mark span:nth-child(2) { background: #bca8ff; }
+.brand-mark span:nth-child(3) { background: #9ce6c5; }
+.brand-mark span:nth-child(4) { background: #a4d8ff; }
+
+/* Typography */
+h1 { color: #f5eaff; }
+h2 { color: #f2eaff; }
+h3 { color: #e8dcff; }
+
+.title-period { color: #ffacd1; }
+
+.eyebrow { color: #d4b8ff; }
+.section-kicker { color: #ffb9d9; }
+.subtitle { color: #c2c5e3; }
+
+.breadcrumb strong { color: #ffc4df; }
+
+/* Sidebar */
+.sidebar {
+  border-color: #d6baff35;
+  background: linear-gradient(
+    145deg,
+    #252442ed,
+    #202d49ed
+  );
+}
+
+.nav-link.active {
+  background: linear-gradient(
+    100deg,
+    #ffacd130,
+    #bca8ff30,
+    #9bdcf530
+  );
+  border-color: #d6baff55;
+  box-shadow: inset 3px 0 #ffacd1;
+}
+
+.nav-link.active .nav-icon { color: #ffacd1; }
+.nav-link:hover { background: #d6baff20; }
+
+.nav-icon { color: #bda9ff; }
+.nav-count {
+  background: #bca8ff30;
+  color: #e4d5ff;
+}
+
+.tool-tile {
+  background: #bca8ff12;
+  border-color: #bca8ff40;
+}
+
+.tool-symbol {
+  background: #bca8ff30;
+  color: #d7baff;
+}
+
+/* Buttons */
+.primary-button {
+  background: linear-gradient(110deg, #e9a8cf, #b6a8f5);
+  border-color: #f7c9e9;
+  color: #392d55;
+  box-shadow: 0 7px 24px #d6a6e533;
+}
+
+.secondary-button {
+  background: #bca8ff20;
+  border-color: #cbb4ff55;
+  color: #e5d5ff;
+}
+
+.hero-button {
+  background: linear-gradient(110deg, #ffc0da, #c0b4ff);
+  border-color: #ffd4e9;
+  color: #392d55;
+}
+
+/* Hero panel */
+.hero-panel {
+  background: linear-gradient(
+    110deg,
+    #37304f,
+    #303654 50%,
+    #493653
+  );
+  border-color: #d6baff45;
+}
+
+.hero-glow { background: #ffaedb30; }
+.hero-copy h2 span {
+  color: #ffacd1;
+  text-shadow: 0 0 25px #ffacd155;
+}
+
+.hero-kicker { color: #e5c7fa; }
+.sparkle { color: #ffd18d; }
+.hero-index { color: #e0b8e9; }
+
+/* Statistic cards */
+.stat-card:nth-child(1) {
+  background: linear-gradient(145deg, #31485a, #293d50);
+  border-color: #a4dcf555;
+}
+
+.stat-card:nth-child(2) {
+  background: linear-gradient(145deg, #443653, #302d4e);
+  border-color: #d0a8f555;
+}
+
+.stat-card:nth-child(3) {
+  background: linear-gradient(145deg, #523c50, #39344e);
+  border-color: #ffacd155;
+}
+
+.stat-icon.cyan {
+  color: #a4e6ff;
+  background: #8bd3f730;
+}
+
+.stat-icon.violet {
+  color: #e0c0ff;
+  background: #d0a8f730;
+}
+
+.stat-icon.blue {
+  color: #c0d7ff;
+  background: #9bafff30;
+}
+
+.stat-trend { color: #ffacd1; }
+
+.progress-track {
+  background: #ffffff20;
+}
+
+.progress-track span {
+  background: linear-gradient(
+    90deg,
+    #ffacd1,
+    #c3aaff,
+    #9ce6c5
+  );
+}
+
+.mini-bars i {
+  background: linear-gradient(180deg, #e1b6ff, #a99af5);
+}
+
+.mini-bars i.bar-today {
+  background: linear-gradient(180deg, #a8eddb, #79c9e9);
+}
+
+.note-preview-dot { background: #ffacd1; }
+
+/* General panels */
+.panel {
+  border-color: #d6baff30;
+  background: linear-gradient(145deg, #292d49ed, #222b43ed);
+}
+
+.task-row {
+  background: #ffffff09;
+  border-color: #d6baff25;
+}
+
+.task-row:hover {
+  background: #d6baff17;
+  border-color: #d6baff65;
+}
+
+.task-check:checked {
+  background: #a5e7ce;
+  border-color: #a5e7ce;
+}
+
+.category-tag {
+  background: #d0a8f52b;
+  color: #e5ceff;
+}
+
+.task-row:nth-child(3n+1) .category-tag {
+  background: #ffacd12b;
+  color: #ffc4df;
+}
+
+.task-row:nth-child(3n+2) .category-tag {
+  background: #9ce6c52b;
+  color: #b9f5d9;
+}
+
+/* Calendar */
+.calendar-day.today {
+  background: linear-gradient(135deg, #ffacd1, #bca8ff);
+  color: #352747;
+}
+
+.calendar-day.has-task:after {
+  background: #ffacd1;
+}
+
+.calendar-day:not(.empty):hover {
+  background: #d0a8f540;
+  color: white;
+}
+
+/* Notes */
+.note-card {
+  background: linear-gradient(145deg, #39334e, #302e49);
+  border-color: #d0a8f545;
+}
+
+.note-card:nth-child(4n+1) {
+  border-top: 3px solid #ffacd1;
+}
+
+.note-card:nth-child(4n+2) {
+  border-top: 3px solid #bca8ff;
+}
+
+.note-card:nth-child(4n+3) {
+  border-top: 3px solid #9ce6c5;
+}
+
+.note-card:nth-child(4n+4) {
+  border-top: 3px solid #a4d8ff;
+}
+
+/* Focus timer */
+.focus-ring {
+  background: conic-gradient(
+    from -90deg,
+    #ffacd1,
+    #c3aaff,
+    #9ce6c5,
+    #a4d8ff
+  );
+}
+
+.focus-ring-inner {
+  background: radial-gradient(
+    circle at 50% 35%,
+    #373653,
+    #22243e 75%
+  );
+}
+
+.timer-display { color: #ffe0ef; }
+
+.preset.active {
+  background: #d0a8f530;
+  border-color: #d0a8f5;
+  color: #f5eaff;
+}
+
+.preset.active strong { color: #ffacd1; }
+
+.focus-stat-icon {
+  background: #d0a8f530;
+  color: #e3c4ff;
+}
+
+/* Inputs */
+.field, .search-wrap, .task-toolbar select {
+  background: #252943;
+  border-color: #cbb4ff40;
+  color: #f3eaff;
+}
+
+.field:focus {
+  border-color: #ffacd1;
+}
+
+.accent-select {
+  border-color: #d0a8f555;
+  background: #292944;
+  color: #f3eaff;
+}
+
+/* Social section */
+.social-link {
+  background: #ffffff0b;
+  border-color: #d0a8f545;
+}
+
+.social-link:hover {
+  background: #d0a8f525;
+  border-color: #ffacd1;
+}
+
+.social-icon {
+  background: #ffacd125;
+  color: #ffacd1;
+}
+
+/* Dialog and notification */
+.task-dialog {
+  background: #292943;
+  border-color: #d0a8f570;
+}
+
+.toast {
+  background: #38324f;
+  border-color: #ffacd180;
+  color: #ffe9f5;
+}
+
+.toast span { color: #ffacd1; }
+
+/* Accent selector options */
+body[data-accent="cyan"] {
+  --cyan: #a4d8ff;
+  --blue: #83bdf0;
+}
+
+body[data-accent="blue"] {
+  --cyan: #b5c5ff;
+  --blue: #8da7f5;
+}
+
+body[data-accent="violet"] {
+  --cyan: #d0a8f5;
+  --blue: #ad8be8;
+}
+
+body[data-accent="mint"] {
+  --cyan: #9ce6c5;
+  --blue: #72c9a5;
+}
+
+/* Light mode pastel */
+body.light-mode {
+  background:
+    radial-gradient(ellipse at 10% 10%, #f5d7ed, transparent 40%),
+    radial-gradient(ellipse at 90% 15%, #d8d7ff, transparent 40%),
+    linear-gradient(140deg, #fff2f7, #edf2ff 60%, #e5f8f1);
+}
+
+body.light-mode .sidebar,
+body.light-mode .glass,
+body.light-mode .panel {
+  background: #ffffffc9;
+  border-color: #c8b5e855;
+}
+
+body.light-mode h1,
+body.light-mode h2,
+body.light-mode h3 {
+  color: #55446f;
+}
+
+body.light-mode .stat-card:nth-child(1) {
+  background: #e5f5ff;
+}
+
+body.light-mode .stat-card:nth-child(2) {
+  background: #f0e8ff;
+}
+
+body.light-mode .stat-card:nth-child(3) {
+  background: #ffe9f1;
+}
+
+body.light-mode .note-card {
+  background: #fff7fc;
+}
+
+body.light-mode .task-row {
+  background: #ffffffc9;
+}
+
+body.light-mode .hero-panel {
+  background: linear-gradient(110deg, #f6ddec, #e6e3ff, #ddf4ed);
+}
+
+body.light-mode .hero-copy h2,
+body.light-mode .hero-copy h2 span {
+  color: #66517e;
+}
+
+body.light-mode .field,
+body.light-mode .search-wrap,
+body.light-mode .task-toolbar select,
+body.light-mode .accent-select {
+  background: #fffaff;
+  color: #55446f;
+}
+
+body.light-mode .task-dialog {
+  background: #fff7fc;
+  color: #55446f;
+}
+
+body.light-mode .focus-ring-inner {
+  background: #fff4fb;
+}
+
+body.light-mode .timer-display {
+  color: #66517e;
+}
+
+body.light-mode .preset {
+  background: #f6edff;
+  color: #66517e;
+}
+
+body.light-mode .toast {
+  background: #fff0f8;
+  color: #55446f;
+}
+
+body.light-mode .social-link {
+  background: #fffaff;
+  color: #55446f;
+}
+
+@media (max-width: 680px) {
+  .hero-panel { border-radius: 17px; }
+  .stat-card { border-radius: 15px; }
+  .note-card { border-radius: 13px; }
+}
+
