@@ -602,3 +602,31 @@ body.light-mode .social-link {
   .note-card { border-radius: 13px; }
 }
 
+
+
+
+/* FORCE PASTEL BACKGROUND */
+html,
+body {
+  background: #f5edff !important;
+  background-image: linear-gradient(
+    135deg,
+    #f8eaff,
+    #e9f1ff,
+    #fff0f5,
+    #e8fff5
+  ) !important;
+  color: #51445f !important;
+}
+
+/* Pastel untuk area utama */
+body.light-mode {
+  background: linear-gradient(
+    135deg,
+    #f8eaff,
+    #e9f1ff,
+    #fff0f5,
+    #e8fff5
+  ) !important;
+}
+
