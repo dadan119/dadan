@@ -11,7 +11,7 @@
   let focusData = safeLoad(STORAGE.focus, {});
   let currentMonth = new Date(); currentMonth.setDate(1);
   let timerInterval = null, timerRemaining = 25 * 60, selectedMinutes = 25, timerEndAt = null, running = false;
-  let toastTimer = null;
+  let toastTimer = null, editingNoteId = null;
 
   function toast(message, symbol = "✳") {
     const region = $("#toastRegion"); if (!region) return;
@@ -185,9 +185,18 @@
     const title = $("#noteTitle").value.trim() || "Catatan tanpa judul";
     const body = $("#noteBody").value.trim();
     if (!body) { toast("Isi catatan masih kosong.", "!"); $("#noteBody").focus(); return; }
-    notes.unshift({ id: cryptoId(), title, body, createdAt: Date.now(), createdAtDate: todayKey() });
+    if (editingNoteId) {
+      const existing = notes.find(note => note.id === editingNoteId);
+      if (existing) { existing.title = title; existing.body = body; existing.updatedAt = Date.now(); }
+      editingNoteId = null;
+      toast("Perubahan catatan berhasil disimpan.", "✓");
+    } else {
+      notes.unshift({ id: cryptoId(), title, body, createdAt: Date.now(), createdAtDate: todayKey() });
+      toast("Catatan tersimpan di browser ini.", "✓");
+    }
     save(STORAGE.notes, notes); $("#noteTitle").value = ""; $("#noteBody").value = ""; $("#noteCharCount").textContent = "0 / 2000";
-    renderNotes(); toast("Catatan tersimpan di browser ini.", "✓");
+    $("#saveNoteButton").innerHTML = "<span>＋</span> Simpan catatan";
+    renderNotes();
   }
   function handleNoteAction(event) {
     const button = event.target.closest("[data-note-action]"); if (!button) return;
@@ -195,8 +204,11 @@
     if (button.dataset.noteAction === "delete") {
       notes = notes.filter(n => n.id !== note.id); save(STORAGE.notes, notes); renderNotes(); toast("Catatan dihapus.", "×");
     } else if (button.dataset.noteAction === "edit") {
+      editingNoteId = note.id;
       $("#noteTitle").value = note.title; $("#noteBody").value = note.body; $("#noteCharCount").textContent = `${note.body.length} / 2000`;
-      notes = notes.filter(n => n.id !== note.id); save(STORAGE.notes, notes); renderNotes(); $("#noteTitle").focus(); toast("Catatan dimuat ke editor. Simpan setelah selesai mengedit.", "✎");
+      $("#saveNoteButton").innerHTML = "<span>✓</span> Simpan perubahan";
+      $("#noteTitle").focus();
+      toast("Catatan dimuat ke editor. Catatan lama tetap aman sampai perubahan disimpan.", "✎");
     }
   }
 
@@ -262,7 +274,7 @@
   }
   function resetAll() {
     if (!window.confirm("Hapus semua tugas, catatan, dan statistik fokus dari browser ini?")) return;
-    tasks = []; notes = []; focusData = {}; save(STORAGE.tasks, tasks); save(STORAGE.notes, notes); save(STORAGE.focus, focusData);
+    tasks = []; notes = []; focusData = {}; editingNoteId = null; $("#noteTitle").value = ""; $("#noteBody").value = ""; $("#noteCharCount").textContent = "0 / 2000"; $("#saveNoteButton").innerHTML = "<span>＋</span> Simpan catatan"; save(STORAGE.tasks, tasks); save(STORAGE.notes, notes); save(STORAGE.focus, focusData);
     renderTasks(); renderNotes(); updateFocusStats(); toast("Data LifeOS berhasil direset.", "↻");
   }
 
