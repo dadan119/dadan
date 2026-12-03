@@ -266,3 +266,179 @@ body.light-mode .primary-button, body.light-mode .hero-button {
   background: linear-gradient(105deg, #168fbd, #6474d8);
   color: #fff;
 }
+
+
+/* HIGH-CONTRAST LIGHT MODE — readable surfaces and controls */
+body.light-mode {
+  --bg: #edf5ff;
+  --bg2: #e3effb;
+  --panel: #ffffff;
+  --panel-strong: #ffffff;
+  --border: #c4d7e9;
+  --text: #142f4a;
+  --muted: #405d78;
+  --muted2: #536f89;
+  --shadow: 0 14px 38px rgba(31, 72, 112, .12);
+  color: #142f4a;
+  background:
+    radial-gradient(ellipse at 8% 0%, #c7e9ff 0, transparent 38%),
+    radial-gradient(ellipse at 94% 12%, #e1d7ff 0, transparent 34%),
+    linear-gradient(140deg, #f4f9ff 0%, #eaf3ff 52%, #f4efff 100%);
+  background-attachment: fixed;
+}
+body.light-mode .glass,
+body.light-mode .panel,
+body.light-mode .sidebar {
+  background: #ffffff;
+  border: 1px solid #cbdced;
+  box-shadow: 0 10px 30px rgba(39, 78, 116, .10);
+}
+body.light-mode .sidebar { background: linear-gradient(180deg, #ffffff, #f4f9ff); }
+body.light-mode .brand,
+body.light-mode .mobile-brand,
+body.light-mode .breadcrumb strong,
+body.light-mode h1,
+body.light-mode h2,
+body.light-mode h3,
+body.light-mode h4,
+body.light-mode .profile-copy strong,
+body.light-mode .tool-tile strong,
+body.light-mode .task-copy strong,
+body.light-mode .stat-value strong,
+body.light-mode .focus-stat-row strong,
+body.light-mode .note-card h4,
+body.light-mode .social-link-copy strong {
+  color: #122d49 !important;
+}
+body.light-mode .brand-accent,
+body.light-mode .title-period { color: #087fb5 !important; }
+body.light-mode .eyebrow,
+body.light-mode .section-kicker,
+body.light-mode .breadcrumb,
+body.light-mode .system-status,
+body.light-mode .profile-copy small,
+body.light-mode .tool-tile small,
+body.light-mode .stat-label,
+body.light-mode .stat-foot,
+body.light-mode .updated-label,
+body.light-mode .calendar-hint,
+body.light-mode .calendar-legend,
+body.light-mode .focus-hint,
+body.light-mode .quote-author,
+body.light-mode .social-copy p,
+body.light-mode .footer {
+  color: #49647f !important;
+}
+body.light-mode .subtitle,
+body.light-mode .hero-copy p,
+body.light-mode .task-copy small,
+body.light-mode .note-card p,
+body.light-mode .note-card-top > span,
+body.light-mode .social-link-copy small,
+body.light-mode .focus-stat-row small,
+body.light-mode .progress-breakdown > div,
+body.light-mode .empty-state {
+  color: #405c77 !important;
+}
+body.light-mode .hero-panel {
+  background: linear-gradient(115deg, #d9f1ff 0%, #e2eaff 58%, #f5e7fa 100%);
+  border: 1px solid #b5d2ec;
+  box-shadow: 0 12px 32px rgba(42, 92, 140, .12);
+}
+body.light-mode .hero-copy h2 { color: #153b5d !important; }
+body.light-mode .hero-copy h2 span {
+  background: linear-gradient(90deg, #087da8, #6555bd 72%, #b34f88);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  text-shadow: none;
+}
+body.light-mode .hero-kicker,
+body.light-mode .hero-index,
+body.light-mode .visual-label { color: #355b7b; }
+body.light-mode .stat-card {
+  border: 1px solid #c4d8ea;
+  box-shadow: 0 8px 22px rgba(36, 78, 119, .09);
+}
+body.light-mode .stat-card:nth-child(1) { background: linear-gradient(145deg, #e0f5ff, #f1faff); }
+body.light-mode .stat-card:nth-child(2) { background: linear-gradient(145deg, #eeeaff, #f7f4ff); }
+body.light-mode .stat-card:nth-child(3) { background: linear-gradient(145deg, #ffebf2, #fff7fa); }
+body.light-mode .stat-value > span,
+body.light-mode .note-preview,
+body.light-mode .text-button { color: #315a7c; }
+body.light-mode .task-row,
+body.light-mode .note-card,
+body.light-mode .tool-tile,
+body.light-mode .search-wrap,
+body.light-mode .task-toolbar select,
+body.light-mode .field,
+body.light-mode .preset,
+body.light-mode .icon-button,
+body.light-mode .social-link {
+  background: #f7fbff;
+  color: #193a58;
+  border: 1px solid #c7d9e9;
+}
+body.light-mode .task-row:hover,
+body.light-mode .note-card:hover,
+body.light-mode .social-link:hover {
+  background: #edf7ff;
+  border-color: #78b8df;
+}
+body.light-mode .task-check {
+  background: #ffffff;
+  border-color: #66839d;
+}
+body.light-mode .task-check:checked { background: #168bc2; border-color: #168bc2; }
+body.light-mode .category-tag,
+body.light-mode .count-pill {
+  background: #e1effb;
+  color: #20577d;
+  border: 1px solid #c3d9eb;
+}
+body.light-mode .add-inline {
+  color: #245879;
+  border-color: #9cbdd7;
+}
+body.light-mode .add-inline:hover { background: #e9f5ff; color: #075f92; }
+body.light-mode .search-wrap input,
+body.light-mode .field,
+body.light-mode .task-toolbar select { color: #173650; }
+body.light-mode .search-wrap input::placeholder,
+body.light-mode .field::placeholder { color: #667f97; opacity: 1; }
+body.light-mode .note-editor label,
+body.light-mode .task-dialog label { color: #385873; }
+body.light-mode .calendar-month,
+body.light-mode .calendar-day-name { color: #294b68; }
+body.light-mode .calendar-day { color: #234762; }
+body.light-mode .calendar-day:not(.empty):hover { background: #d9efff; color: #123e60; }
+body.light-mode .calendar-day.today {
+  background: linear-gradient(135deg, #087fb5, #5868c8);
+  color: #ffffff;
+}
+body.light-mode .calendar-day.has-task:after { background: #087fb5; }
+body.light-mode .calendar-day.today.has-task:after { background: #ffffff; }
+body.light-mode .focus-ring-inner { background: radial-gradient(circle at 50% 35%, #ffffff, #e7f3ff 78%); }
+body.light-mode .timer-display { color: #153b5d; text-shadow: none; }
+body.light-mode .focus-overline,
+body.light-mode .timer-status { color: #385d7a; }
+body.light-mode .timer-status.running { color: #087fae; }
+body.light-mode .preset { color: #294e6c; }
+body.light-mode .preset strong { color: #254c70; }
+body.light-mode .preset.active { background: #dff3ff; border-color: #168bc2; color: #124b70; }
+body.light-mode .preset.active strong { color: #075f91; }
+body.light-mode .focus-stat-icon,
+body.light-mode .editor-symbol { background: #e1f1fc; color: #087eae; }
+body.light-mode .tip-box { background: #edf6ff; border-color: #c4d9eb; }
+body.light-mode .tip-box p { color: #405c77; }
+body.light-mode .tip-box strong { color: #173b59; }
+body.light-mode .quote-decoration { color: #6a86a0; }
+body.light-mode .task-dialog { background: #ffffff; color: #173650; border-color: #bdd2e5; }
+body.light-mode .secondary-button { background: #edf5fc; color: #244966; border-color: #c3d7e8; }
+body.light-mode .toast { background: #ffffff; color: #173650; border-color: #b9d2e5; box-shadow: 0 12px 32px rgba(30, 66, 100, .18); }
+body.light-mode .toast span { color: #087fae; }
+body.light-mode .social-icon { background: #e4f2fc; }
+body.light-mode .social-arrow { color: #087fae; }
+body.light-mode .big-progress:before { background: #ffffff; }
+body.light-mode .progress-breakdown > div { color: #35546f; }
+body.light-mode .footer { color: #607b94; }
