@@ -2,7 +2,7 @@
   "use strict";
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const STORAGE = { tasks: "lifeos_tasks_v1", notes: "lifeos_notes_v1", focus: "lifeos_focus_v1", theme: "lifeos_theme_v1", accent: "lifeos_accent_v1" };
+  const STORAGE = { tasks: "lifeos_tasks_v1", notes: "lifeos_notes_v1", focus: "lifeos_focus_v1", theme: "lifeos_theme_v1" };
   const todayKey = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
   const safeLoad = (key, fallback) => { try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; } catch { return fallback; } };
   const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { toast("Browser tidak bisa menyimpan data. Coba kosongkan penyimpanan."); } };
@@ -260,13 +260,6 @@
     $("#themeButton").setAttribute("aria-label", light ? "Aktifkan mode gelap" : "Aktifkan mode terang");
     save(STORAGE.theme, light ? "light" : "dark");
   }
-  function setAccent(accent) {
-    const allowed = ["cyan", "blue", "violet", "mint"];
-    const chosen = allowed.includes(accent) ? accent : "cyan";
-    document.body.dataset.accent = chosen;
-    $("#accentSelect").value = chosen;
-    save(STORAGE.accent, chosen);
-  }
   function resetAll() {
     if (!window.confirm("Hapus semua tugas, catatan, dan statistik fokus dari browser ini?")) return;
     tasks = []; notes = []; focusData = {}; save(STORAGE.tasks, tasks); save(STORAGE.notes, notes); save(STORAGE.focus, focusData);
@@ -298,7 +291,6 @@
   $("#timerStart").addEventListener("click", () => running ? pauseTimer() : startTimer());
   $("#timerReset").addEventListener("click", () => { pauseTimer(false); timerRemaining = selectedMinutes * 60; updateTimerDisplay(); $("#timerStatus").innerHTML = "<i></i> READY WHEN YOU ARE"; toast("Timer direset.", "↻"); });
   $("#themeButton").addEventListener("click", () => setTheme(!document.body.classList.contains("light-mode")));
-  $("#accentSelect").addEventListener("change", event => setAccent(event.target.value));
   $("#greetingButton").addEventListener("click", () => toast(`${getGreeting()}! Siap bikin hari ini produktif?`, "✳"));
   $("#resetButton").addEventListener("click", resetAll);
   $("#taskDialog").addEventListener("click", event => { if (event.target === $("#taskDialog")) closeTaskDialog(); });
@@ -311,6 +303,5 @@
   document.addEventListener("visibilitychange", () => { if (!document.hidden && running) tickTimer(); });
   updateDateLabels();
   setTheme(safeLoad(STORAGE.theme, "dark") === "light");
-  setAccent(safeLoad(STORAGE.accent, "cyan"));
   renderTasks(); renderNotes(); updateFocusStats(); renderCalendar(); updateTimerDisplay();
 })();
