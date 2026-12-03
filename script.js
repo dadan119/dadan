@@ -202,7 +202,13 @@
     const button = event.target.closest("[data-note-action]"); if (!button) return;
     const card = button.closest("[data-note-id]"); const note = notes.find(n => n.id === card?.dataset.noteId); if (!note) return;
     if (button.dataset.noteAction === "delete") {
-      notes = notes.filter(n => n.id !== note.id); save(STORAGE.notes, notes); renderNotes(); toast("Catatan dihapus.", "×");
+      notes = notes.filter(n => n.id !== note.id);
+      if (editingNoteId === note.id) {
+        editingNoteId = null; $("#noteTitle").value = ""; $("#noteBody").value = "";
+        $("#noteCharCount").textContent = "0 / 2000";
+        $("#saveNoteButton").innerHTML = "<span>＋</span> Simpan catatan";
+      }
+      save(STORAGE.notes, notes); renderNotes(); toast("Catatan dihapus.", "×");
     } else if (button.dataset.noteAction === "edit") {
       editingNoteId = note.id;
       $("#noteTitle").value = note.title; $("#noteBody").value = note.body; $("#noteCharCount").textContent = `${note.body.length} / 2000`;
@@ -274,8 +280,17 @@
   }
   function resetAll() {
     if (!window.confirm("Hapus semua tugas, catatan, dan statistik fokus dari browser ini?")) return;
-    tasks = []; notes = []; focusData = {}; editingNoteId = null; $("#noteTitle").value = ""; $("#noteBody").value = ""; $("#noteCharCount").textContent = "0 / 2000"; $("#saveNoteButton").innerHTML = "<span>＋</span> Simpan catatan"; save(STORAGE.tasks, tasks); save(STORAGE.notes, notes); save(STORAGE.focus, focusData);
-    renderTasks(); renderNotes(); updateFocusStats(); toast("Data LifeOS berhasil direset.", "↻");
+    pauseTimer(false); timerRemaining = 25 * 60; selectedMinutes = 25;
+    $(".preset").forEach(button => button.classList.toggle("active", Number(button.dataset.minutes) === 25));
+    $("#focusModeLabel").textContent = "SESI FOKUS";
+    $("#timerStatus").innerHTML = "<i></i> READY WHEN YOU ARE";
+    $("#timerStart").innerHTML = "<span>▶</span> Mulai fokus";
+    tasks = []; notes = []; focusData = {}; editingNoteId = null;
+    $("#noteTitle").value = ""; $("#noteBody").value = ""; $("#noteCharCount").textContent = "0 / 2000";
+    $("#saveNoteButton").innerHTML = "<span>＋</span> Simpan catatan";
+    save(STORAGE.tasks, tasks); save(STORAGE.notes, notes); save(STORAGE.focus, focusData);
+    renderTasks(); renderNotes(); updateFocusStats(); updateTimerDisplay();
+    toast("Data LifeOS berhasil direset.", "↻");
   }
 
   $$(".nav-link").forEach(link => link.addEventListener("click", () => showPage(link.dataset.target)));
