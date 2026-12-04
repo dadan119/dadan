@@ -652,3 +652,22 @@ html body.light-mode input::placeholder,
 html body.light-mode textarea::placeholder { color: #8793a0 !important; opacity: 1 !important; }
 html body.light-mode .progress-track { background: #e9edf1 !important; }
 html body.light-mode .focus-ring-inner { background: #f7f8fa !important; }
+
+
+/* PERBAIKAN KONTROL HEADER DI LAYAR PONSEL */
+.top-actions .icon-button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  line-height: 1;
+}
+@media (max-width: 680px) {
+  .top-actions .icon-button {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    font-size: 19px;
+  }
+  .top-actions { gap: 7px; }
+  .date-chip { font-size: 9px; padding: 8px 9px; }
+}
