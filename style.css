@@ -766,3 +766,20 @@ body.light-mode .about-lifeos-note { color:#667584 !important; }
   .toast-region { right: 10px; bottom: 10px; }
   .toast { font-size: 12px; }
 }
+
+
+/* PENGINGAT TENGGAT TUGAS */
+.task-reminder-panel { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:13px 15px; margin-bottom:12px; border-radius:13px; }
+.task-reminder-copy { display:flex; align-items:center; gap:11px; min-width:0; }
+.reminder-bell { display:grid; place-items:center; flex:0 0 36px; width:36px; height:36px; border-radius:10px; color:var(--cyan); background:#123653; font-size:20px; }
+.task-reminder-copy strong { display:block; color:var(--text); font-size:12px; margin-bottom:3px; }
+.task-reminder-copy small { display:block; color:var(--muted); font-size:10px; line-height:1.5; }
+.task-reminder-panel button { flex:0 0 auto; font-size:11px; padding:9px 12px; }
+.task-reminder-panel button:disabled { opacity:.72; cursor:default; }
+body.light-mode .reminder-bell { background:#e8f3fb; color:#176b9b; }
+body.light-mode .task-reminder-copy strong { color:#17334f; }
+@media(max-width:680px) {
+  .task-reminder-panel { align-items:flex-start; flex-direction:column; gap:10px; padding:12px; }
+  .task-reminder-panel button { width:100%; min-height:40px; }
+  .task-reminder-copy small { font-size:11px; }
+}
