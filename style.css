@@ -671,3 +671,28 @@ html body.light-mode .focus-ring-inner { background: #f7f8fa !important; }
   .top-actions { gap: 7px; }
   .date-chip { font-size: 9px; padding: 8px 9px; }
 }
+
+
+/* PENJELASAN LIFEOS DI BERANDA */
+.about-lifeos { padding:24px; margin:0 0 30px; }
+.about-lifeos-intro { max-width:760px; }
+.about-lifeos-intro h2 { margin:9px 0 10px; font-size:clamp(21px,2.6vw,28px); line-height:1.2; letter-spacing:-.7px; }
+.about-lifeos-intro > p { color:var(--muted); font-size:13px; line-height:1.8; margin:0; }
+.about-lifeos-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 22px; margin-top:22px; }
+.about-lifeos-item { display:flex; align-items:flex-start; gap:12px; min-width:0; }
+.about-lifeos-icon { flex:0 0 34px; width:34px; height:34px; display:grid; place-items:center; border-radius:10px; background:#123554; color:var(--cyan); font-size:17px; }
+.about-lifeos-item h3 { margin:1px 0 5px; font-size:13px; color:var(--text); }
+.about-lifeos-item p { margin:0; color:var(--muted); font-size:12px; line-height:1.7; }
+.about-lifeos-tip,.about-lifeos-note { margin:20px 0 0; padding:12px 14px; border-radius:10px; background:rgba(90,160,210,.08); color:var(--muted); font-size:12px; line-height:1.7; }
+.about-lifeos-tip strong { color:var(--text); }
+.about-lifeos-note { margin-top:9px; background:transparent; padding:0; font-size:11px; }
+body.light-mode .about-lifeos-item h3,body.light-mode .about-lifeos-tip strong { color:#172b3d !important; }
+body.light-mode .about-lifeos-icon { background:#edf4fa; color:#176b9b; }
+body.light-mode .about-lifeos-tip { background:#f3f7fa; color:#40566b; }
+body.light-mode .about-lifeos-note { color:#667584 !important; }
+@media(max-width:680px) {
+  .about-lifeos { padding:18px; margin-bottom:24px; }
+  .about-lifeos-grid { grid-template-columns:1fr; gap:15px; margin-top:18px; }
+  .about-lifeos-intro h2 { font-size:21px; }
+  .about-lifeos-intro > p { font-size:12px; }
+}
