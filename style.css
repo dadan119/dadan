@@ -442,3 +442,27 @@ body.light-mode .social-arrow { color: #087fae; }
 body.light-mode .big-progress:before { background: #ffffff; }
 body.light-mode .progress-breakdown > div { color: #35546f; }
 body.light-mode .footer { color: #607b94; }
+
+
+/* PENYEMPURNAAN AKHIR — keterbacaan, mode terang, dan layar kecil */
+body { font-size:15px; line-height:1.55; }
+button,input,select,textarea { min-height:40px; }
+.nav-link { font-size:12px; }
+.stat-label,.section-kicker,.eyebrow,.sidebar-label { font-size:11px; }
+.profile-copy small,.tool-tile small,.system-status,.updated-label,.stat-foot,.visual-label,.hero-kicker,.hero-index { font-size:10px; }
+.task-copy small,.calendar-hint,.focus-hint,.social-link-copy small { font-size:12px; }
+body.light-mode { color:#142d46; background:radial-gradient(ellipse at 12% 5%,#d8efff 0,transparent 36%),radial-gradient(ellipse at 92% 18%,#e8e2ff 0,transparent 34%),linear-gradient(140deg,#f7fbff 0%,#eaf3fc 55%,#f3f6ff 100%); background-attachment:fixed; }
+body.light-mode .sidebar,body.light-mode .glass,body.light-mode .panel { background:linear-gradient(145deg,rgba(255,255,255,.97),rgba(242,248,255,.96)); border-color:#9bbbd5; box-shadow:0 12px 32px rgba(40,78,112,.10),inset 0 1px #fff; }
+body.light-mode .hero-panel { background:linear-gradient(112deg,#d9edff 0%,#e2edff 55%,#eee9ff 100%); border-color:#9bc8e7; }
+body.light-mode .hero-copy h2,body.light-mode .hero-copy p,body.light-mode .hero-kicker,body.light-mode .hero-index,body.light-mode .visual-label { color:#173b5b; }
+body.light-mode .hero-copy h2 span { color:#087fae; }
+body.light-mode .stat-card,body.light-mode .task-row,body.light-mode .note-card,body.light-mode .search-wrap,body.light-mode .field,body.light-mode .task-toolbar select,body.light-mode .date-chip,body.light-mode .icon-button,body.light-mode .preset,body.light-mode .social-link { background:#fff; color:#183b5b; border-color:#b4cadd; }
+body.light-mode .nav-link { color:#34536f; }
+body.light-mode .nav-link.active { color:#103e66; background:#dceeff; border-color:#a6cce8; }
+body.light-mode .subtitle,body.light-mode .hero-copy p,body.light-mode .task-copy small,body.light-mode .stat-foot,body.light-mode .calendar-hint,body.light-mode .focus-hint,body.light-mode .social-copy p,body.light-mode .profile-copy small,body.light-mode .system-status { color:#405d78!important; }
+body.light-mode .section-heading h2,body.light-mode .panel-heading h3,body.light-mode .task-copy strong,body.light-mode .note-card h4,body.light-mode .social-link-copy strong,body.light-mode .breadcrumb strong { color:#142f4a; }
+body.light-mode .progress-track { background:#d5e4f1; }
+body.light-mode .secondary-button { background:#eaf3fb; color:#234968; border-color:#b4cadd; }
+body.light-mode .calendar-day:not(.empty):hover { background:#176da6; color:#fff; }
+button:disabled { opacity:.55; cursor:not-allowed; }
+@media(max-width:680px) { body{font-size:15px}.app-shell{padding:12px}.nav-link{min-height:58px;padding:9px 3px;font-size:11px}.nav-icon{font-size:18px}.breadcrumb{font-size:11px}.date-chip{font-size:10px}.stat-label,.section-kicker,.eyebrow{font-size:10px}.stat-foot,.updated-label{font-size:9px}.hero-copy p{font-size:12px}.task-copy strong,.note-card h4{font-size:14px}.social-panel{padding:18px} }
