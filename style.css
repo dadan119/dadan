@@ -784,3 +784,7 @@ body.light-mode .task-reminder-copy strong { color:#17334f; }
   .task-reminder-copy small { font-size:11px; }
 }
 
+
+
+/* Tema halaman dikendalikan oleh tombol LifeOS, bukan mode gelap browser/HP. */
+:root { color-scheme: only light; }
