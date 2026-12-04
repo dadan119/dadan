@@ -796,3 +796,129 @@ body.light-mode .theme-choice.active { background:#dceeff !important; color:#123
   .theme-switch { gap:2px; padding:3px; }
   .theme-choice { padding:7px 8px; min-height:34px; font-size:10px; }
 }
+
+
+/* TEMA PUTIH — PALET WARNA MENYELURUH DAN PRIORITAS TINGGI */
+html body.light-mode {
+  --bg: #f4f6f8 !important;
+  --bg2: #edf1f5 !important;
+  --panel: #ffffff !important;
+  --panel-strong: #ffffff !important;
+  --border: #dce3ea !important;
+  --text: #172b3d !important;
+  --muted: #526579 !important;
+  --muted2: #718195 !important;
+  --shadow: 0 5px 20px rgba(24,45,65,.07) !important;
+  color: #172b3d !important;
+  background: #f4f6f8 !important;
+  background-image: none !important;
+}
+html body.light-mode .app-shell,
+html body.light-mode .main-content,
+html body.light-mode .page-section,
+html body.light-mode .welcome-row,
+html body.light-mode .topbar,
+html body.light-mode .main-header {
+  color: #172b3d !important;
+  background: transparent !important;
+  background-image: none !important;
+}
+html body.light-mode .sidebar,
+html body.light-mode .mobile-nav,
+html body.light-mode .glass,
+html body.light-mode .panel,
+html body.light-mode .stat-card,
+html body.light-mode .hero-panel,
+html body.light-mode .about-lifeos,
+html body.light-mode .task-reminder-panel,
+html body.light-mode .task-row,
+html body.light-mode .note-card,
+html body.light-mode .tool-tile,
+html body.light-mode .task-dialog,
+html body.light-mode .modal-content,
+html body.light-mode .calendar-panel,
+html body.light-mode .focus-panel {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #172b3d !important;
+  border-color: #dce3ea !important;
+  box-shadow: 0 5px 20px rgba(24,45,65,.07) !important;
+}
+html body.light-mode h1,
+html body.light-mode h2,
+html body.light-mode h3,
+html body.light-mode h4,
+html body.light-mode p,
+html body.light-mode label,
+html body.light-mode strong,
+html body.light-mode .breadcrumb,
+html body.light-mode .breadcrumb span,
+html body.light-mode .hero-copy *,
+html body.light-mode .section-heading *,
+html body.light-mode .panel-heading *,
+html body.light-mode .task-copy *,
+html body.light-mode .about-lifeos *,
+html body.light-mode .task-reminder-copy * {
+  text-shadow: none !important;
+}
+html body.light-mode h1,
+html body.light-mode h2,
+html body.light-mode h3,
+html body.light-mode h4,
+html body.light-mode .hero-copy h2,
+html body.light-mode .hero-copy h2 span,
+html body.light-mode .task-copy strong,
+html body.light-mode .stat-value,
+html body.light-mode .panel-heading h3,
+html body.light-mode .section-heading h2 {
+  color: #172b3d !important;
+  -webkit-text-fill-color: #172b3d !important;
+  background: none !important;
+}
+html body.light-mode p,
+html body.light-mode small,
+html body.light-mode .subtitle,
+html body.light-mode .muted,
+html body.light-mode .task-copy small,
+html body.light-mode .stat-label,
+html body.light-mode .stat-foot,
+html body.light-mode .section-kicker,
+html body.light-mode .eyebrow,
+html body.light-mode .calendar-hint,
+html body.light-mode .focus-hint,
+html body.light-mode .note-card p {
+  color: #526579 !important;
+}
+html body.light-mode .nav-link { color: #40566b !important; }
+html body.light-mode .nav-link.active {
+  color: #123d5c !important;
+  background: #e5f1fa !important;
+  border-color: #c8ddeb !important;
+}
+html body.light-mode input,
+html body.light-mode textarea,
+html body.light-mode select,
+html body.light-mode .field,
+html body.light-mode .search-wrap {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #172b3d !important;
+  border-color: #d5dfe8 !important;
+}
+html body.light-mode .icon-button,
+html body.light-mode .date-chip,
+html body.light-mode .preset,
+html body.light-mode .secondary-button,
+html body.light-mode .theme-switch {
+  background: #f0f3f6 !important;
+  color: #263f55 !important;
+  border-color: #dce3ea !important;
+}
+html body.light-mode .primary-button,
+html body.light-mode .hero-button,
+html body.light-mode .timer-start {
+  color: #ffffff !important;
+}
+html body.light-mode .ambient,
+html body.light-mode .hero-glow { display:none !important; opacity:0 !important; }
