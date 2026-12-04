@@ -358,18 +358,15 @@
     save(STORAGE.theme, light ? "light" : "dark");
   }
   function resetAll() {
-    if (!window.confirm("Apakah kamu yakin ingin menghapus seluruh tugas, catatan, dan riwayat fokus yang tersimpan di browser perangkat ini? Tindakan ini tidak dapat dibatalkan.")) return;
-    pauseTimer(false); timerRemaining = 25 * 60; selectedMinutes = 25;
-    $$(".preset").forEach(button => button.classList.toggle("active", Number(button.dataset.minutes) === 25));
-    $("#focusModeLabel").textContent = "SESI FOKUS";
-    $("#timerStatus").innerHTML = "<i></i> SIAP KAPAN SAJA";
-    $("#timerStart").innerHTML = "<span>▶</span> Mulai fokus";
-    tasks = []; notes = []; focusData = {}; editingNoteId = null;
-    $("#noteTitle").value = ""; $("#noteBody").value = ""; $("#noteCharCount").textContent = "0 / 2000";
-    $("#saveNoteButton").innerHTML = "<span>＋</span> Simpan catatan";
-    save(STORAGE.tasks, tasks); save(STORAGE.notes, notes); save(STORAGE.focus, focusData);
-    renderTasks(); renderNotes(); updateFocusStats(); updateTimerDisplay();
-    toast("Semua data LifeOS berhasil dihapus dari browser ini.", "↻");
+    if (!window.confirm("Yakin ingin menghapus semua tugas yang tersimpan di browser ini? Catatan dan riwayat fokus tidak akan dihapus.")) return;
+
+    tasks = [];
+    save(STORAGE.tasks, tasks);
+    save(REMINDER_STORAGE, []);
+
+    renderTasks();
+    renderCalendar();
+    toast("Semua tugas berhasil direset. Catatan dan riwayat fokus tetap aman.", "↻");
   }
 
   $$(".nav-link").forEach(link => link.addEventListener("click", () => showPage(link.dataset.target)));
