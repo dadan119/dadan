@@ -783,3 +783,16 @@ body.light-mode .task-reminder-copy strong { color:#17334f; }
   .task-reminder-panel button { width:100%; min-height:40px; }
   .task-reminder-copy small { font-size:11px; }
 }
+
+
+/* PILIHAN TEMA YANG JELAS: DEFAULT DAN PUTIH */
+.theme-switch { display:flex; align-items:center; gap:4px; padding:4px; border:1px solid var(--border); border-radius:12px; background:var(--panel-strong); }
+.theme-choice { border:0; border-radius:8px; padding:8px 11px; min-height:34px; background:transparent; color:var(--muted); font:600 11px inherit; cursor:pointer; }
+.theme-choice.active { background:#123d68; color:#fff; box-shadow:0 2px 8px rgba(0,0,0,.12); }
+body.light-mode .theme-switch { background:#f1f4f7 !important; border-color:#dce3e9 !important; }
+body.light-mode .theme-choice { color:#526273 !important; background:transparent !important; }
+body.light-mode .theme-choice.active { background:#dceeff !important; color:#123d5c !important; }
+@media(max-width:680px) {
+  .theme-switch { gap:2px; padding:3px; }
+  .theme-choice { padding:7px 8px; min-height:34px; font-size:10px; }
+}
