@@ -3,6 +3,7 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const STORAGE = { tasks: "lifeos_tasks_v1", notes: "lifeos_notes_v1", focus: "lifeos_focus_v1", theme: "lifeos_theme_v1" };
+  const REMINDER_STORAGE = "lifeos_task_reminders_sent_v1";
   const todayKey = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
   const safeLoad = (key, fallback) => { try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; } catch { return fallback; } };
   const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { toast("Penyimpanan browser tidak tersedia. Periksa ruang penyimpanan perangkat, lalu coba lagi."); } };
@@ -55,6 +56,79 @@
     if (valid === "notes") renderNotes();
     if (valid === "focus") updateFocusStats();
   }
+  function reminderStatusText() {
+    const status = $("#reminderStatus");
+    const button = $("#enableReminders");
+    if (!status || !button) return;
+    if (!("Notification" in window)) {
+      status.textContent = "Browser ini belum mendukung notifikasi. Buka LifeOS di browser yang mendukung notifikasi.";
+      button.textContent = "Tidak tersedia";
+      button.disabled = true;
+    } else if (Notification.permission === "granted") {
+      status.textContent = "Notifikasi aktif. Pengingat tanggal tugas akan muncul saat LifeOS dibuka.";
+      button.textContent = "Notifikasi aktif";
+      button.disabled = true;
+    } else if (Notification.permission === "denied") {
+      status.textContent = "Izin notifikasi diblokir. Ubah izin situs dari pengaturan browser untuk mengaktifkannya.";
+      button.textContent = "Periksa izin browser";
+      button.disabled = false;
+    } else {
+      status.textContent = "Aktifkan notifikasi agar LifeOS mengingatkan saat tanggal tugas tiba.";
+      button.textContent = "Aktifkan pengingat";
+      button.disabled = false;
+    }
+  }
+  function checkTaskReminders() {
+    if (!("Notification" in window) || Notification.permission !== "granted") return;
+    const today = todayKey();
+    const sent = safeLoad(REMINDER_STORAGE, []);
+    const sentKeys = new Set(Array.isArray(sent) ? sent : []);
+    let changed = false;
+    tasks.filter(task => !task.done && task.due === today).forEach(task => {
+      const key = `${task.id}:${task.due}`;
+      if (sentKeys.has(key)) return;
+      const notification = new Notification("Pengingat tugas — LifeOS", {
+        body: `Hari ini tenggat tugas: ${task.title}`,
+        tag: `lifeos-task-${task.id}`,
+        icon: "./favicon.ico"
+      });
+      notification.onclick = () => {
+        window.focus();
+        showPage("tasks");
+        notification.close();
+      };
+      toast(`Pengingat: hari ini tenggat "${task.title}".`, "♧");
+      sentKeys.add(key);
+      changed = true;
+    });
+    if (changed) save(REMINDER_STORAGE, [...sentKeys]);
+  }
+  async function enableTaskReminders() {
+    if (!("Notification" in window)) {
+      toast("Browser ini belum mendukung notifikasi.", "!");
+      reminderStatusText();
+      return;
+    }
+    if (Notification.permission === "denied") {
+      toast("Izin notifikasi diblokir. Aktifkan izin situs melalui pengaturan browser.", "!");
+      reminderStatusText();
+      return;
+    }
+    try {
+      const permission = await Notification.requestPermission();
+      reminderStatusText();
+      if (permission === "granted") {
+        toast("Pengingat aktif. Tugas yang jatuh tempo hari ini akan diingatkan.", "✓");
+        checkTaskReminders();
+      } else {
+        toast("Izin notifikasi belum diberikan.", "!");
+      }
+    } catch {
+      toast("Tidak dapat meminta izin notifikasi dari browser ini.", "!");
+      reminderStatusText();
+    }
+  }
+
   function taskMarkup(task, full = false) {
     const due = task.due ? formatDate(task.due) : "Tanpa tenggat";
     return `<article class="task-row ${task.done ? "is-complete" : ""}" data-task-id="${escapeText(task.id)}">
@@ -298,6 +372,7 @@
 
   $$(".nav-link").forEach(link => link.addEventListener("click", () => showPage(link.dataset.target)));
   $$("[data-go]").forEach(button => button.addEventListener("click", () => showPage(button.dataset.go)));
+  $("#enableReminders").addEventListener("click", enableTaskReminders);
   $("#addTaskTop").addEventListener("click", () => openTaskDialog());
   $("#addTaskInline").addEventListener("click", () => openTaskDialog());
   $("#addTaskManager").addEventListener("click", () => openTaskDialog());
@@ -331,6 +406,10 @@
 
   // Keep a local reminder option without requesting notification permission automatically.
   document.addEventListener("visibilitychange", () => { if (!document.hidden && running) tickTimer(); });
+  reminderStatusText();
+  checkTaskReminders();
+  window.setInterval(checkTaskReminders, 60 * 1000);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) checkTaskReminders(); });
   updateDateLabels();
   setTheme(safeLoad(STORAGE.theme, "dark") === "light");
   renderTasks(); renderNotes(); updateFocusStats(); renderCalendar(); updateTimerDisplay();
