@@ -351,8 +351,16 @@
 
   function setTheme(light) {
     document.body.classList.toggle("light-mode", light);
-    $("#themeButton").textContent = light ? "☾" : "☼";
-    $("#themeButton").setAttribute("aria-label", light ? "Aktifkan mode gelap" : "Aktifkan mode terang");
+    const defaultButton = $("#themeDefaultButton");
+    const whiteButton = $("#themeWhiteButton");
+    if (defaultButton) {
+      defaultButton.classList.toggle("active", !light);
+      defaultButton.setAttribute("aria-pressed", String(!light));
+    }
+    if (whiteButton) {
+      whiteButton.classList.toggle("active", light);
+      whiteButton.setAttribute("aria-pressed", String(light));
+    }
     const themeColor = document.querySelector('meta[name="theme-color"]');
     if (themeColor) themeColor.setAttribute("content", light ? "#ffffff" : "#071426");
     save(STORAGE.theme, light ? "light" : "dark");
@@ -375,6 +383,8 @@
   $$(".nav-link").forEach(link => link.addEventListener("click", () => showPage(link.dataset.target)));
   $$("[data-go]").forEach(button => button.addEventListener("click", () => showPage(button.dataset.go)));
   $("#enableReminders").addEventListener("click", enableTaskReminders);
+  $("#themeDefaultButton").addEventListener("click", () => setTheme(false));
+  $("#themeWhiteButton").addEventListener("click", () => setTheme(true));
   $("#addTaskTop").addEventListener("click", () => openTaskDialog());
   $("#addTaskInline").addEventListener("click", () => openTaskDialog());
   $("#addTaskManager").addEventListener("click", () => openTaskDialog());
