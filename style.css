@@ -696,3 +696,73 @@ body.light-mode .about-lifeos-note { color:#667584 !important; }
   .about-lifeos-intro h2 { font-size:21px; }
   .about-lifeos-intro > p { font-size:12px; }
 }
+
+
+/* PENINGKATAN KETERBACAAN DAN PERFORMA PONSEL */
+@media (max-width: 680px) {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { font-size: 14px; line-height: 1.55; }
+
+  /* Ukuran teks isi dan keterangan agar lebih mudah dibaca */
+  .stat-label, .section-kicker, .eyebrow, .sidebar-label,
+  .calendar-day-name, .calendar-legend, .task-copy small,
+  .note-card-top > span, .about-lifeos-note {
+    font-size: 10px !important;
+  }
+  .stat-foot, .updated-label, .system-status, .profile-copy small,
+  .tool-tile small, .visual-label, .hero-kicker, .hero-index {
+    font-size: 10px !important;
+  }
+  .stat-value > span, .empty-state, .tip-box p,
+  .about-lifeos-item p, .about-lifeos-tip,
+  .about-lifeos-intro > p {
+    font-size: 12px !important;
+    line-height: 1.65;
+  }
+  .task-copy strong, .note-card h4, .full-task-list .task-copy strong {
+    font-size: 14px !important;
+    line-height: 1.4;
+  }
+  .note-card p, .editor-bottom > span, .note-editor label,
+  .task-dialog label, .focus-hint, .timer-status, .focus-overline {
+    font-size: 11px !important;
+    line-height: 1.6;
+  }
+  .nav-link { font-size: 11px !important; }
+  .calendar-day { font-size: 12px; }
+  .text-button, .add-inline, .task-toolbar select, .field {
+    font-size: 12px;
+  }
+
+  /* Area sentuh lebih nyaman untuk jari */
+  .icon-button, .icon-button.tiny,
+  .task-row-actions button, .note-card-actions button {
+    min-width: 36px;
+    min-height: 36px;
+  }
+  .primary-button, .hero-button, .timer-start, .preset {
+    min-height: 40px;
+  }
+  .task-check { width: 20px; height: 20px; }
+
+  /* Kurangi efek visual berat pada perangkat seluler */
+  .ambient { display: none !important; }
+  .glass, .panel, .stat-card, .sidebar, .task-dialog {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: 0 3px 14px rgba(0,0,0,.10);
+  }
+  .hero-visual .orbit, .hero-visual .planet,
+  .focus-orbit-dot, .focus-ring {
+    animation: none !important;
+  }
+  .nav-link, .icon-button, .stat-card, .calendar-day,
+  .task-row, .preset, .primary-button {
+    transition: none !important;
+  }
+  .stat-card:hover, .icon-button:hover, .nav-link:hover {
+    transform: none !important;
+  }
+  .toast-region { right: 10px; bottom: 10px; }
+  .toast { font-size: 12px; }
+}
