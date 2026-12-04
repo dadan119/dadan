@@ -7,8 +7,11 @@
   const safeLoad = (key, fallback) => { try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; } catch { return fallback; } };
   const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { toast("Browser tidak bisa menyimpan data. Coba kosongkan penyimpanan."); } };
   let tasks = safeLoad(STORAGE.tasks, []);
+  if (!Array.isArray(tasks)) tasks = [];
   let notes = safeLoad(STORAGE.notes, []);
+  if (!Array.isArray(notes)) notes = [];
   let focusData = safeLoad(STORAGE.focus, {});
+  if (!focusData || typeof focusData !== "object" || Array.isArray(focusData)) focusData = {};
   let currentMonth = new Date(); currentMonth.setDate(1);
   let timerInterval = null, timerRemaining = 25 * 60, selectedMinutes = 25, timerEndAt = null, running = false;
   let toastTimer = null, editingNoteId = null;
@@ -46,7 +49,7 @@
     const valid = ["overview", "tasks", "notes", "focus"].includes(target) ? target : "overview";
     $$(".page-section").forEach(section => section.classList.toggle("active-section", section.id === valid));
     $$(".nav-link").forEach(link => link.classList.toggle("active", link.dataset.target === valid));
-    $("#currentPageLabel").textContent = ({overview:"Overview",tasks:"Tasks",notes:"Quick notes",focus:"Focus room"})[valid];
+    $("#currentPageLabel").textContent = ({overview:"Beranda",tasks:"Tugas",notes:"Catatan cepat",focus:"Ruang fokus"})[valid];
     window.scrollTo({ top: 0, behavior: "smooth" });
     if (valid === "tasks") renderTasks();
     if (valid === "notes") renderNotes();
@@ -69,7 +72,7 @@
     const done = tasks.filter(t => t.done);
     $("#navTaskCount").textContent = active.length;
     $("#completedStat").textContent = done.length;
-    $("#totalStat").textContent = `/ ${tasks.length} tasks`;
+    $("#totalStat").textContent = `/ ${tasks.length} tugas`;
     const pct = tasks.length ? Math.round(done.length / tasks.length * 100) : 0;
     $("#taskProgressBar").style.width = pct + "%";
     $("#taskPercent").textContent = pct + "%";
@@ -224,14 +227,14 @@
     const ring = $(".focus-ring");
     const progress = 1 - timerRemaining / (selectedMinutes * 60);
     ring.style.background = `conic-gradient(from -90deg, #4aaeff ${progress*360}deg, #203a5c ${progress*360}deg 360deg)`;
-    document.title = running ? `${$("#timerDisplay").textContent} — LifeOS Focus` : "LifeOS — Personal Dashboard";
+    document.title = running ? `${$("#timerDisplay").textContent} — Fokus LifeOS` : "LifeOS — Dasbor Pribadi";
   }
   function setTimerMode(minutes) {
     pauseTimer(false); selectedMinutes = minutes; timerRemaining = minutes * 60;
     $$(".preset").forEach(button => button.classList.toggle("active", Number(button.dataset.minutes) === minutes));
-    $("#focusModeLabel").textContent = minutes === 25 ? "FOCUS SESSION" : minutes === 5 ? "SHORT BREAK" : "LONG BREAK";
+    $("#focusModeLabel").textContent = minutes === 25 ? "SESI FOKUS" : minutes === 5 ? "ISTIRAHAT SINGKAT" : "ISTIRAHAT PANJANG";
     $("#timerStart").innerHTML = "<span>▶</span> Mulai " + (minutes === 25 ? "fokus" : "istirahat");
-    $("#timerStatus").classList.remove("running"); $("#timerStatus").innerHTML = "<i></i> READY WHEN YOU ARE";
+    $("#timerStatus").classList.remove("running"); $("#timerStatus").innerHTML = "<i></i> SIAP KAPAN SAJA";
     updateTimerDisplay();
   }
   function startTimer() {
@@ -239,14 +242,14 @@
     if (timerRemaining <= 0) timerRemaining = selectedMinutes * 60;
     running = true; timerEndAt = Date.now() + timerRemaining * 1000;
     $("#timerStart").innerHTML = "<span>Ⅱ</span> Jeda timer";
-    $("#timerStatus").classList.add("running"); $("#timerStatus").innerHTML = "<i></i> FOCUS IN PROGRESS";
+    $("#timerStatus").classList.add("running"); $("#timerStatus").innerHTML = "<i></i> SEDANG FOKUS";
     timerInterval = window.setInterval(tickTimer, 250); tickTimer();
   }
   function pauseTimer(showToast = true) {
     if (timerInterval) window.clearInterval(timerInterval);
     timerInterval = null; running = false; timerEndAt = null;
     if ($("#timerStart")) $("#timerStart").innerHTML = "<span>▶</span> Mulai " + (selectedMinutes === 25 ? "fokus" : "istirahat");
-    if ($("#timerStatus")) { $("#timerStatus").classList.remove("running"); $("#timerStatus").innerHTML = "<i></i> PAUSED / READY"; }
+    if ($("#timerStatus")) { $("#timerStatus").classList.remove("running"); $("#timerStatus").innerHTML = "<i></i> DIJEDA / SIAP"; }
     if (showToast) toast("Timer dijeda.", "Ⅱ");
     updateTimerDisplay();
   }
@@ -258,10 +261,10 @@
       window.clearInterval(timerInterval); timerInterval = null; running = false; timerEndAt = null;
       if (selectedMinutes === 25) {
         const data = todayFocus(); data.sessions += 1; data.minutes += 25; save(STORAGE.focus, focusData);
-        $("#focusNextTip").textContent = "Great work!";
+        $("#focusNextTip").textContent = "Kerja bagus!";
       }
       $("#timerStart").innerHTML = "<span>▶</span> Mulai lagi";
-      $("#timerStatus").classList.remove("running"); $("#timerStatus").innerHTML = "<i></i> SESSION COMPLETE";
+      $("#timerStatus").classList.remove("running"); $("#timerStatus").innerHTML = "<i></i> SESI SELESAI";
       renderStats(); updateFocusStats(); toast(selectedMinutes === 25 ? "Sesi fokus selesai. Kerja bagus!" : "Waktu istirahat selesai.", "✳");
       if ("Notification" in window && Notification.permission === "granted") new Notification("LifeOS", { body: selectedMinutes === 25 ? "Sesi fokus selesai. Saatnya istirahat." : "Istirahat selesai. Siap fokus lagi?" });
       try { const ctx = new (window.AudioContext || window.webkitAudioContext)(); const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.connect(gain); gain.connect(ctx.destination); osc.frequency.value = 660; gain.gain.value = .04; osc.start(); osc.stop(ctx.currentTime + .18); osc.onended = () => ctx.close(); } catch {}
@@ -269,7 +272,7 @@
   }
   function updateFocusStats() {
     const data = todayFocus(); $("#focusMinutesToday").textContent = `${data.minutes} min`; $("#focusSessionsToday").textContent = `${data.sessions} sesi`;
-    $("#focusNextTip").textContent = data.sessions >= 4 ? "Excellent streak!" : data.sessions ? "Keep it steady" : "Start your first";
+    $("#focusNextTip").textContent = data.sessions >= 4 ? "Luar biasa!" : data.sessions ? "Jaga konsistensi" : "Mulai sesi pertama";
   }
 
   function setTheme(light) {
@@ -281,9 +284,9 @@
   function resetAll() {
     if (!window.confirm("Hapus semua tugas, catatan, dan statistik fokus dari browser ini?")) return;
     pauseTimer(false); timerRemaining = 25 * 60; selectedMinutes = 25;
-    $(".preset").forEach(button => button.classList.toggle("active", Number(button.dataset.minutes) === 25));
+    $$(".preset").forEach(button => button.classList.toggle("active", Number(button.dataset.minutes) === 25));
     $("#focusModeLabel").textContent = "SESI FOKUS";
-    $("#timerStatus").innerHTML = "<i></i> READY WHEN YOU ARE";
+    $("#timerStatus").innerHTML = "<i></i> SIAP KAPAN SAJA";
     $("#timerStart").innerHTML = "<span>▶</span> Mulai fokus";
     tasks = []; notes = []; focusData = {}; editingNoteId = null;
     $("#noteTitle").value = ""; $("#noteBody").value = ""; $("#noteCharCount").textContent = "0 / 2000";
@@ -316,7 +319,7 @@
   $("#notesList").addEventListener("click", handleNoteAction);
   $$(".preset").forEach(button => button.addEventListener("click", () => setTimerMode(Number(button.dataset.minutes))));
   $("#timerStart").addEventListener("click", () => running ? pauseTimer() : startTimer());
-  $("#timerReset").addEventListener("click", () => { pauseTimer(false); timerRemaining = selectedMinutes * 60; updateTimerDisplay(); $("#timerStatus").innerHTML = "<i></i> READY WHEN YOU ARE"; toast("Timer direset.", "↻"); });
+  $("#timerReset").addEventListener("click", () => { pauseTimer(false); timerRemaining = selectedMinutes * 60; updateTimerDisplay(); $("#timerStatus").innerHTML = "<i></i> SIAP KAPAN SAJA"; toast("Timer direset.", "↻"); });
   $("#themeButton").addEventListener("click", () => setTheme(!document.body.classList.contains("light-mode")));
   $("#greetingButton").addEventListener("click", () => toast(`${getGreeting()}! Siap bikin hari ini produktif?`, "✳"));
   $("#resetButton").addEventListener("click", resetAll);
