@@ -376,6 +376,7 @@
   $("#addTaskInline").addEventListener("click", () => openTaskDialog());
   $("#addTaskManager").addEventListener("click", () => openTaskDialog());
   $("#focusShortcut").addEventListener("click", () => showPage("focus"));
+  $("#productivityShortcut").addEventListener("click", () => showPage("tasks"));
   $("#taskForm").addEventListener("submit", handleTaskSubmit);
   $("#closeTaskDialog").addEventListener("click", closeTaskDialog);
   $("#cancelTask").addEventListener("click", closeTaskDialog);
