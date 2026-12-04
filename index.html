@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#071426">
   <meta name="description" content="LifeOS adalah ruang kerja pribadi untuk mengatur tugas, menyimpan catatan, dan menjaga fokus setiap hari.">
   <title>LifeOS — Dasbor Pribadi</title>
-  <link rel="stylesheet" href="style.css?v=20261205-forced-theme5">
-  <script src="script.js?v=20261205-forced-theme5" defer></script>
+  <link rel="stylesheet" href="style.css?v=20261205-revert-oldtheme">
+  <script src="script.js?v=20261205-revert-oldtheme" defer></script>
 </head>
 <body>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
@@ -40,7 +40,7 @@
         <div class="breadcrumb"><span>Ruang kerja</span><b>/</b><strong id="currentPageLabel">Beranda</strong></div>
         <div class="top-actions">
           <div class="date-chip"><span class="tiny-orb"></span><span id="topDate">MON, JAN 01</span></div>
-          <div class="theme-switch" role="group" aria-label="Pilihan tampilan"><button type="button" id="themeDefaultButton" class="theme-choice" aria-pressed="true">Default</button><button type="button" id="themeWhiteButton" class="theme-choice" aria-pressed="false">Putih</button></div>
+          <button class="icon-button" id="themeButton" title="Ganti tampilan" aria-label="Ganti tampilan">☼</button>
           <button class="icon-button" id="resetButton" title="Reset semua data" aria-label="Reset semua data">↻</button>
           <button class="avatar top-avatar" id="greetingButton" title="Sapa saya" aria-label="Tampilkan sapaan">L</button>
         </div>
