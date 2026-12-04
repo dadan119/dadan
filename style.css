@@ -560,3 +560,95 @@ html body.light-mode textarea::placeholder { color: #71869a !important; opacity:
 html body.light-mode .progress-track { background: #d9e6f1 !important; }
 html body.light-mode .focus-ring-inner { background: #e8f3fc !important; }
 html body.light-mode .task-dialog { background: #ffffff !important; color: #173650 !important; }
+
+
+/* MODE PUTIH BERSIH — latar netral tanpa nuansa biru/ungu */
+html body.light-mode {
+  background: #ffffff !important;
+  background-image: none !important;
+  background-color: #ffffff !important;
+  color: #172b3d !important;
+}
+html body.light-mode .ambient,
+html body.light-mode .hero-glow { opacity: 0 !important; }
+html body.light-mode .sidebar,
+html body.light-mode .glass,
+html body.light-mode .panel,
+html body.light-mode .stat-card,
+html body.light-mode .hero-panel,
+html body.light-mode .task-row,
+html body.light-mode .note-card,
+html body.light-mode .tool-tile,
+html body.light-mode .search-wrap,
+html body.light-mode .field,
+html body.light-mode .task-toolbar select,
+html body.light-mode .social-link,
+html body.light-mode .task-dialog {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #172b3d !important;
+  border: 1px solid #e3e7eb !important;
+  box-shadow: 0 4px 18px rgba(20,35,50,.055) !important;
+}
+html body.light-mode .hero-panel { border-color: #dfe5eb !important; }
+html body.light-mode .nav-link {
+  color: #526273 !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+html body.light-mode .nav-link.active {
+  color: #123d5c !important;
+  background: #f0f3f6 !important;
+  border-color: #e0e6ec !important;
+}
+html body.light-mode .icon-button,
+html body.light-mode .date-chip,
+html body.light-mode .preset,
+html body.light-mode .secondary-button {
+  background: #f7f8fa !important;
+  color: #263f55 !important;
+  border-color: #e1e6eb !important;
+}
+html body.light-mode .hero-copy h2,
+html body.light-mode .hero-copy h2 span,
+html body.light-mode .hero-copy p,
+html body.light-mode .hero-kicker,
+html body.light-mode .hero-index,
+html body.light-mode .visual-label,
+html body.light-mode .section-heading h2,
+html body.light-mode .panel-heading h3,
+html body.light-mode .task-copy strong,
+html body.light-mode .note-card h4,
+html body.light-mode .breadcrumb strong,
+html body.light-mode .stat-value,
+html body.light-mode .focus-stat-row strong {
+  color: #172b3d !important;
+  -webkit-text-fill-color: #172b3d !important;
+  background: none !important;
+}
+html body.light-mode .subtitle,
+html body.light-mode .task-copy small,
+html body.light-mode .stat-label,
+html body.light-mode .stat-foot,
+html body.light-mode .section-kicker,
+html body.light-mode .eyebrow,
+html body.light-mode .breadcrumb,
+html body.light-mode .system-status,
+html body.light-mode .calendar-hint,
+html body.light-mode .focus-hint,
+html body.light-mode .note-card p,
+html body.light-mode .empty-state,
+html body.light-mode .profile-copy small {
+  color: #667584 !important;
+}
+html body.light-mode input,
+html body.light-mode textarea,
+html body.light-mode select {
+  color: #172b3d !important;
+  background: #ffffff !important;
+  border-color: #dce2e8 !important;
+}
+html body.light-mode input::placeholder,
+html body.light-mode textarea::placeholder { color: #8793a0 !important; opacity: 1 !important; }
+html body.light-mode .progress-track { background: #e9edf1 !important; }
+html body.light-mode .focus-ring-inner { background: #f7f8fa !important; }
