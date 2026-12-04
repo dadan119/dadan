@@ -410,6 +410,6 @@
   window.setInterval(checkTaskReminders, 60 * 1000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) checkTaskReminders(); });
   updateDateLabels();
-  setTheme(safeLoad(STORAGE.theme, "dark") === "light");
+  setTheme(safeLoad(STORAGE.theme, "light") === "light");
   renderTasks(); renderNotes(); updateFocusStats(); renderCalendar(); updateTimerDisplay();
 })();
