@@ -353,6 +353,8 @@
     document.body.classList.toggle("light-mode", light);
     $("#themeButton").textContent = light ? "☾" : "☼";
     $("#themeButton").setAttribute("aria-label", light ? "Aktifkan mode gelap" : "Aktifkan mode terang");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute("content", light ? "#ffffff" : "#071426");
     save(STORAGE.theme, light ? "light" : "dark");
   }
   function resetAll() {
