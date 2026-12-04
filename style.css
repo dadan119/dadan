@@ -788,3 +788,9 @@ body.light-mode .task-reminder-copy strong { color:#17334f; }
 
 /* Tema halaman dikendalikan oleh tombol LifeOS, bukan mode gelap browser/HP. */
 :root { color-scheme: only light; }
+
+
+/* Akses cepat Pusat Produktivitas dapat digunakan dengan mouse dan sentuhan. */
+.tool-tile { width:100%; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.tool-tile-copy { display:block; min-width:0; flex:1; }
+.tool-tile:focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
