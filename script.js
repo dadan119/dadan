@@ -351,39 +351,10 @@
 
   function setTheme(light) {
     document.body.classList.toggle("light-mode", light);
-    document.documentElement.classList.toggle("lifeos-white-theme", light);
-    const defaultButton = $("#themeDefaultButton");
-    const whiteButton = $("#themeWhiteButton");
-    if (defaultButton) {
-      defaultButton.classList.toggle("active", !light);
-      defaultButton.setAttribute("aria-pressed", String(!light));
-    }
-    if (whiteButton) {
-      whiteButton.classList.toggle("active", light);
-      whiteButton.setAttribute("aria-pressed", String(light));
-    }
-    let themeStyle = document.getElementById("lifeos-forced-theme-style");
-    if (!themeStyle) {
-      themeStyle = document.createElement("style");
-      themeStyle.id = "lifeos-forced-theme-style";
-      document.head.appendChild(themeStyle);
-    }
-    themeStyle.textContent = light ? `
-      html, html body, html body.light-mode { background:#f3f5f7 !important; background-color:#f3f5f7 !important; color:#172b3d !important; }
-      html body.light-mode .app-shell, html body.light-mode .main-content, html body.light-mode .page-section, html body.light-mode .welcome-row, html body.light-mode header { background:transparent !important; color:#172b3d !important; }
-      html body.light-mode .sidebar, html body.light-mode .mobile-nav, html body.light-mode .glass, html body.light-mode .panel, html body.light-mode .stat-card, html body.light-mode .hero-panel, html body.light-mode .about-lifeos, html body.light-mode .task-reminder-panel, html body.light-mode .task-row, html body.light-mode .note-card, html body.light-mode .tool-tile, html body.light-mode .task-dialog, html body.light-mode .modal-content, html body.light-mode .calendar-panel, html body.light-mode .focus-panel { background:#fff !important; background-color:#fff !important; background-image:none !important; color:#172b3d !important; border-color:#dce3ea !important; box-shadow:0 4px 18px rgba(20,35,50,.06) !important; }
-      html body.light-mode h1, html body.light-mode h2, html body.light-mode h3, html body.light-mode h4, html body.light-mode strong, html body.light-mode label, html body.light-mode .hero-copy *, html body.light-mode .breadcrumb { color:#172b3d !important; -webkit-text-fill-color:#172b3d !important; text-shadow:none !important; }
-      html body.light-mode p, html body.light-mode small, html body.light-mode .subtitle, html body.light-mode .muted, html body.light-mode .task-copy small, html body.light-mode .stat-label, html body.light-mode .stat-foot, html body.light-mode .section-kicker, html body.light-mode .eyebrow, html body.light-mode .calendar-hint, html body.light-mode .focus-hint { color:#526579 !important; }
-      html body.light-mode .nav-link { color:#40566b !important; }
-      html body.light-mode .nav-link.active { background:#e5f1fa !important; color:#123d5c !important; border-color:#c8ddeb !important; }
-      html body.light-mode input, html body.light-mode textarea, html body.light-mode select, html body.light-mode .field, html body.light-mode .search-wrap { background:#fff !important; color:#172b3d !important; border-color:#d5dfe8 !important; }
-      html body.light-mode .ambient, html body.light-mode .hero-glow { display:none !important; opacity:0 !important; }
-      html body.light-mode .theme-switch { background:#edf1f5 !important; }
-      html body.light-mode .theme-choice { color:#526579 !important; }
-      html body.light-mode .theme-choice.active { background:#dceeff !important; color:#123d5c !important; }
-    ` : "";
+    $("#themeButton").textContent = light ? "☾" : "☼";
+    $("#themeButton").setAttribute("aria-label", light ? "Aktifkan mode gelap" : "Aktifkan mode terang");
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.setAttribute("content", light ? "#f3f5f7" : "#071426");
+    if (themeColor) themeColor.setAttribute("content", light ? "#ffffff" : "#071426");
     save(STORAGE.theme, light ? "light" : "dark");
   }
   function resetAll() {
@@ -404,8 +375,6 @@
   $$(".nav-link").forEach(link => link.addEventListener("click", () => showPage(link.dataset.target)));
   $$("[data-go]").forEach(button => button.addEventListener("click", () => showPage(button.dataset.go)));
   $("#enableReminders").addEventListener("click", enableTaskReminders);
-  $("#themeDefaultButton").addEventListener("click", () => setTheme(false));
-  $("#themeWhiteButton").addEventListener("click", () => setTheme(true));
   $("#addTaskTop").addEventListener("click", () => openTaskDialog());
   $("#addTaskInline").addEventListener("click", () => openTaskDialog());
   $("#addTaskManager").addEventListener("click", () => openTaskDialog());
