@@ -466,3 +466,97 @@ body.light-mode .secondary-button { background:#eaf3fb; color:#234968; border-co
 body.light-mode .calendar-day:not(.empty):hover { background:#176da6; color:#fff; }
 button:disabled { opacity:.55; cursor:not-allowed; }
 @media(max-width:680px) { body{font-size:15px}.app-shell{padding:12px}.nav-link{min-height:58px;padding:9px 3px;font-size:11px}.nav-icon{font-size:18px}.breadcrumb{font-size:11px}.date-chip{font-size:10px}.stat-label,.section-kicker,.eyebrow{font-size:10px}.stat-foot,.updated-label{font-size:9px}.hero-copy p{font-size:12px}.task-copy strong,.note-card h4{font-size:14px}.social-panel{padding:18px} }
+
+
+/* FIX MODE TERANG — override final untuk seluruh komponen, termasuk layar HP */
+html body.light-mode {
+  color: #142f49 !important;
+  background: #edf5fc !important;
+  background-image: linear-gradient(145deg,#f8fbff 0%,#edf5fc 52%,#e7f0fa 100%) !important;
+  background-attachment: fixed !important;
+}
+html body.light-mode::before,
+html body.light-mode::after { opacity: 0 !important; }
+html body.light-mode .app-shell,
+html body.light-mode .main-content { color: #142f49 !important; }
+html body.light-mode .sidebar,
+html body.light-mode .glass,
+html body.light-mode .panel,
+html body.light-mode .stat-card {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #183650 !important;
+  border-color: #c3d6e6 !important;
+  box-shadow: 0 8px 26px rgba(35,75,110,.09) !important;
+}
+html body.light-mode .hero-panel {
+  background: linear-gradient(115deg,#dceeff 0%,#e8efff 58%,#f1eaff 100%) !important;
+  color: #173b5b !important;
+  border: 1px solid #b7d0e5 !important;
+}
+html body.light-mode .hero-copy h2,
+html body.light-mode .hero-copy p,
+html body.light-mode .hero-copy .hero-kicker,
+html body.light-mode .hero-index,
+html body.light-mode .visual-label,
+html body.light-mode .section-heading h2,
+html body.light-mode .panel-heading h3,
+html body.light-mode .task-copy strong,
+html body.light-mode .note-card h4,
+html body.light-mode .breadcrumb strong,
+html body.light-mode .stat-value,
+html body.light-mode .focus-stat-row strong {
+  color: #163650 !important;
+}
+html body.light-mode .hero-copy h2 span {
+  background: none !important;
+  color: #087fae !important;
+  -webkit-text-fill-color: #087fae !important;
+}
+html body.light-mode .subtitle,
+html body.light-mode .hero-copy p,
+html body.light-mode .task-copy small,
+html body.light-mode .stat-label,
+html body.light-mode .stat-foot,
+html body.light-mode .section-kicker,
+html body.light-mode .eyebrow,
+html body.light-mode .breadcrumb,
+html body.light-mode .system-status,
+html body.light-mode .calendar-hint,
+html body.light-mode .focus-hint,
+html body.light-mode .note-card p,
+html body.light-mode .empty-state,
+html body.light-mode .profile-copy small {
+  color: #49647d !important;
+}
+html body.light-mode .nav-link { color: #34536f !important; }
+html body.light-mode .nav-link.active {
+  background: #dceeff !important;
+  color: #103e66 !important;
+  border-color: #a6cce8 !important;
+}
+html body.light-mode .task-row,
+html body.light-mode .note-card,
+html body.light-mode .tool-tile,
+html body.light-mode .search-wrap,
+html body.light-mode .task-toolbar select,
+html body.light-mode .field,
+html body.light-mode .preset,
+html body.light-mode .icon-button,
+html body.light-mode .date-chip,
+html body.light-mode .social-link {
+  background: #f8fbff !important;
+  color: #193a58 !important;
+  border-color: #c3d6e6 !important;
+}
+html body.light-mode input,
+html body.light-mode textarea,
+html body.light-mode select {
+  color: #173650 !important;
+  background-color: #ffffff !important;
+}
+html body.light-mode input::placeholder,
+html body.light-mode textarea::placeholder { color: #71869a !important; opacity: 1 !important; }
+html body.light-mode .progress-track { background: #d9e6f1 !important; }
+html body.light-mode .focus-ring-inner { background: #e8f3fc !important; }
+html body.light-mode .task-dialog { background: #ffffff !important; color: #173650 !important; }
