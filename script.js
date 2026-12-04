@@ -5,7 +5,7 @@
   const STORAGE = { tasks: "lifeos_tasks_v1", notes: "lifeos_notes_v1", focus: "lifeos_focus_v1", theme: "lifeos_theme_v1" };
   const todayKey = (date = new Date()) => `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
   const safeLoad = (key, fallback) => { try { const value = JSON.parse(localStorage.getItem(key)); return value ?? fallback; } catch { return fallback; } };
-  const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { toast("Browser tidak bisa menyimpan data. Coba kosongkan penyimpanan."); } };
+  const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { toast("Penyimpanan browser tidak tersedia. Periksa ruang penyimpanan perangkat, lalu coba lagi."); } };
   let tasks = safeLoad(STORAGE.tasks, []);
   if (!Array.isArray(tasks)) tasks = [];
   let notes = safeLoad(STORAGE.notes, []);
@@ -76,7 +76,7 @@
     const pct = tasks.length ? Math.round(done.length / tasks.length * 100) : 0;
     $("#taskProgressBar").style.width = pct + "%";
     $("#taskPercent").textContent = pct + "%";
-    $("#taskProgressText").textContent = tasks.length ? `${active.length} tugas tersisa` : "Mulai dari satu tugas";
+    $("#taskProgressText").textContent = tasks.length ? `${active.length} tugas tersisa` : "Mulai dengan satu tugas sederhana";
     $("#managerTaskCount").textContent = tasks.length;
     $("#activeBreakdown").textContent = active.length;
     $("#doneBreakdown").textContent = done.length;
@@ -89,15 +89,15 @@
     const query = ($("#taskSearch")?.value || "").trim().toLowerCase();
     let filtered = tasks.filter(t => (filter === "all" || (filter === "active" && !t.done) || (filter === "completed" && t.done)) && `${t.title} ${t.category}`.toLowerCase().includes(query));
     filtered.sort((a,b) => Number(a.done) - Number(b.done) || (a.due || "9999").localeCompare(b.due || "9999"));
-    $("#fullTaskList").innerHTML = filtered.length ? filtered.map(t => taskMarkup(t, true)).join("") : emptyState(tasks.length ? "Tidak ada tugas yang cocok" : "Ruang tugas masih kosong", tasks.length ? "Coba ubah kata kunci atau filter." : "Gunakan tombol Tugas baru untuk menambahkan tugas.", "✓");
+    $("#fullTaskList").innerHTML = filtered.length ? filtered.map(t => taskMarkup(t, true)).join("") : emptyState(tasks.length ? "Tugas tidak ditemukan" : "Belum ada tugas", tasks.length ? "Coba gunakan kata kunci atau filter yang berbeda." : "Pilih tombol “Tugas baru” untuk mulai membuat daftar tugas.", "✓");
     renderCalendar(); renderStats();
   }
   function renderStats() {
     $("#notesStat").textContent = notes.length;
-    $("#latestNotePreview").textContent = notes[0]?.title || "Ide bagus dimulai dari catatan kecil.";
+    $("#latestNotePreview").textContent = notes[0]?.title || "Ide hebat dapat dimulai dari satu catatan kecil.";
     const data = todayFocus();
     $("#focusStat").textContent = data.sessions;
-    $("#focusMinutesToday").textContent = `${data.minutes} min`;
+    $("#focusMinutesToday").textContent = `${data.minutes} menit`;
     $("#focusSessionsToday").textContent = `${data.sessions} sesi`;
   }
   function renderCalendar() {
@@ -128,7 +128,7 @@
     }
     openTaskDialog();
     $("#taskDueInput").value = selectedDate;
-    toast("Tanggal target sudah dipilih. Tambahkan nama tugas.", "＋");
+    toast("Tanggal target berhasil dipilih. Sekarang masukkan nama tugas.", "＋");
   }
 
   function openTaskDialog(task = null) {
@@ -149,16 +149,16 @@
   function handleTaskSubmit(event) {
     event.preventDefault();
     const title = $("#taskTitleInput").value.trim();
-    if (!title) { toast("Nama tugas tidak boleh kosong.", "!"); return; }
+    if (!title) { toast("Nama tugas wajib diisi.", "!"); return; }
     const id = $("#taskIdInput").value;
     const values = { title, category: $("#taskCategoryInput").value, due: $("#taskDueInput").value };
     if (id) {
       const existing = tasks.find(t => t.id === id);
       if (existing) Object.assign(existing, values);
-      toast("Tugas berhasil diperbarui.", "✓");
+      toast("Perubahan tugas berhasil disimpan.", "✓");
     } else {
       tasks.unshift({ id: cryptoId(), ...values, done: false, createdAt: Date.now() });
-      toast("Tugas baru berhasil ditambahkan.", "＋");
+      toast("Tugas baru berhasil ditambahkan ke daftar.", "＋");
     }
     save(STORAGE.tasks, tasks); closeTaskDialog(); renderTasks();
   }
@@ -170,10 +170,10 @@
     if (event.target.matches('[data-action="toggle"]')) {
       task.done = event.target.checked;
       save(STORAGE.tasks, tasks); renderTasks();
-      toast(task.done ? "Nice! Satu tugas selesai." : "Tugas dikembalikan ke daftar aktif.", task.done ? "✓" : "↺");
+      toast(task.done ? "Bagus! Satu tugas berhasil diselesaikan." : "Tugas dipindahkan kembali ke daftar belum selesai.", task.done ? "✓" : "↺");
     } else if (action === "edit") openTaskDialog(task);
     else if (action === "delete") {
-      tasks = tasks.filter(t => t.id !== task.id); save(STORAGE.tasks, tasks); renderTasks(); toast("Tugas dihapus.", "×");
+      tasks = tasks.filter(t => t.id !== task.id); save(STORAGE.tasks, tasks); renderTasks(); toast("Tugas berhasil dihapus.", "×");
     }
   }
 
@@ -181,13 +181,13 @@
     const query = ($("#noteSearch").value || "").trim().toLowerCase();
     const filtered = notes.filter(note => `${note.title} ${note.body}`.toLowerCase().includes(query));
     $("#notesCountPill").textContent = notes.length;
-    $("#notesList").innerHTML = filtered.length ? filtered.map(note => `<article class="note-card" data-note-id="${escapeText(note.id)}"><div class="note-card-top"><span>${escapeText(formatDate(note.createdAtDate, {day:"numeric",month:"short",year:"numeric"}))}</span><div class="note-card-actions"><button data-note-action="edit" title="Edit catatan" aria-label="Edit catatan">✎</button><button data-note-action="delete" title="Hapus catatan" aria-label="Hapus catatan">×</button></div></div><h4>${escapeText(note.title)}</h4><p>${escapeText(note.body)}</p></article>`).join("") : emptyState(notes.length ? "Catatan tidak ditemukan" : "Belum ada catatan", notes.length ? "Coba kata kunci yang berbeda." : "Ide pertamamu bisa dimulai di panel sebelah.", "✎");
+    $("#notesList").innerHTML = filtered.length ? filtered.map(note => `<article class="note-card" data-note-id="${escapeText(note.id)}"><div class="note-card-top"><span>${escapeText(formatDate(note.createdAtDate, {day:"numeric",month:"short",year:"numeric"}))}</span><div class="note-card-actions"><button data-note-action="edit" title="Edit catatan" aria-label="Edit catatan">✎</button><button data-note-action="delete" title="Hapus catatan" aria-label="Hapus catatan">×</button></div></div><h4>${escapeText(note.title)}</h4><p>${escapeText(note.body)}</p></article>`).join("") : emptyState(notes.length ? "Catatan tidak ditemukan" : "Belum ada catatan", notes.length ? "Coba gunakan kata kunci pencarian lain." : "Ide pertamamu bisa dimulai di panel sebelah.", "✎");
     renderStats();
   }
   function saveNote() {
     const title = $("#noteTitle").value.trim() || "Catatan tanpa judul";
     const body = $("#noteBody").value.trim();
-    if (!body) { toast("Isi catatan masih kosong.", "!"); $("#noteBody").focus(); return; }
+    if (!body) { toast("Isi catatan belum diisi.", "!"); $("#noteBody").focus(); return; }
     if (editingNoteId) {
       const existing = notes.find(note => note.id === editingNoteId);
       if (existing) { existing.title = title; existing.body = body; existing.updatedAt = Date.now(); }
@@ -195,7 +195,7 @@
       toast("Perubahan catatan berhasil disimpan.", "✓");
     } else {
       notes.unshift({ id: cryptoId(), title, body, createdAt: Date.now(), createdAtDate: todayKey() });
-      toast("Catatan tersimpan di browser ini.", "✓");
+      toast("Catatan berhasil disimpan di browser perangkat ini.", "✓");
     }
     save(STORAGE.notes, notes); $("#noteTitle").value = ""; $("#noteBody").value = ""; $("#noteCharCount").textContent = "0 / 2000";
     $("#saveNoteButton").innerHTML = "<span>＋</span> Simpan catatan";
@@ -211,13 +211,13 @@
         $("#noteCharCount").textContent = "0 / 2000";
         $("#saveNoteButton").innerHTML = "<span>＋</span> Simpan catatan";
       }
-      save(STORAGE.notes, notes); renderNotes(); toast("Catatan dihapus.", "×");
+      save(STORAGE.notes, notes); renderNotes(); toast("Catatan berhasil dihapus.", "×");
     } else if (button.dataset.noteAction === "edit") {
       editingNoteId = note.id;
       $("#noteTitle").value = note.title; $("#noteBody").value = note.body; $("#noteCharCount").textContent = `${note.body.length} / 2000`;
       $("#saveNoteButton").innerHTML = "<span>✓</span> Simpan perubahan";
       $("#noteTitle").focus();
-      toast("Catatan dimuat ke editor. Catatan lama tetap aman sampai perubahan disimpan.", "✎");
+      toast("Catatan dibuka di editor. Catatan sebelumnya tetap tersimpan sampai kamu menyimpan perubahan.", "✎");
     }
   }
 
@@ -249,7 +249,7 @@
     if (timerInterval) window.clearInterval(timerInterval);
     timerInterval = null; running = false; timerEndAt = null;
     if ($("#timerStart")) $("#timerStart").innerHTML = "<span>▶</span> Mulai " + (selectedMinutes === 25 ? "fokus" : "istirahat");
-    if ($("#timerStatus")) { $("#timerStatus").classList.remove("running"); $("#timerStatus").innerHTML = "<i></i> DIJEDA / SIAP"; }
+    if ($("#timerStatus")) { $("#timerStatus").classList.remove("running"); $("#timerStatus").innerHTML = "<i></i> DIJEDA / SIAP DILANJUTKAN"; }
     if (showToast) toast("Timer dijeda.", "Ⅱ");
     updateTimerDisplay();
   }
@@ -261,18 +261,18 @@
       window.clearInterval(timerInterval); timerInterval = null; running = false; timerEndAt = null;
       if (selectedMinutes === 25) {
         const data = todayFocus(); data.sessions += 1; data.minutes += 25; save(STORAGE.focus, focusData);
-        $("#focusNextTip").textContent = "Kerja bagus!";
+        $("#focusNextTip").textContent = "Bagus sekali!";
       }
       $("#timerStart").innerHTML = "<span>▶</span> Mulai lagi";
-      $("#timerStatus").classList.remove("running"); $("#timerStatus").innerHTML = "<i></i> SESI SELESAI";
-      renderStats(); updateFocusStats(); toast(selectedMinutes === 25 ? "Sesi fokus selesai. Kerja bagus!" : "Waktu istirahat selesai.", "✳");
+      $("#timerStatus").classList.remove("running"); $("#timerStatus").innerHTML = "<i></i> SESI TELAH SELESAI";
+      renderStats(); updateFocusStats(); toast(selectedMinutes === 25 ? "Sesi fokus selesai. Bagus sekali!" : "Waktu istirahat telah selesai.", "✳");
       if ("Notification" in window && Notification.permission === "granted") new Notification("LifeOS", { body: selectedMinutes === 25 ? "Sesi fokus selesai. Saatnya istirahat." : "Istirahat selesai. Siap fokus lagi?" });
       try { const ctx = new (window.AudioContext || window.webkitAudioContext)(); const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.connect(gain); gain.connect(ctx.destination); osc.frequency.value = 660; gain.gain.value = .04; osc.start(); osc.stop(ctx.currentTime + .18); osc.onended = () => ctx.close(); } catch {}
     }
   }
   function updateFocusStats() {
-    const data = todayFocus(); $("#focusMinutesToday").textContent = `${data.minutes} min`; $("#focusSessionsToday").textContent = `${data.sessions} sesi`;
-    $("#focusNextTip").textContent = data.sessions >= 4 ? "Luar biasa!" : data.sessions ? "Jaga konsistensi" : "Mulai sesi pertama";
+    const data = todayFocus(); $("#focusMinutesToday").textContent = `${data.minutes} menit`; $("#focusSessionsToday").textContent = `${data.sessions} sesi`;
+    $("#focusNextTip").textContent = data.sessions >= 4 ? "Luar biasa!" : data.sessions ? "Pertahankan konsistensi" : "Mulai sesi fokus pertamamu";
   }
 
   function setTheme(light) {
@@ -282,7 +282,7 @@
     save(STORAGE.theme, light ? "light" : "dark");
   }
   function resetAll() {
-    if (!window.confirm("Hapus semua tugas, catatan, dan statistik fokus dari browser ini?")) return;
+    if (!window.confirm("Apakah kamu yakin ingin menghapus seluruh tugas, catatan, dan riwayat fokus yang tersimpan di browser perangkat ini? Tindakan ini tidak dapat dibatalkan.")) return;
     pauseTimer(false); timerRemaining = 25 * 60; selectedMinutes = 25;
     $$(".preset").forEach(button => button.classList.toggle("active", Number(button.dataset.minutes) === 25));
     $("#focusModeLabel").textContent = "SESI FOKUS";
@@ -293,7 +293,7 @@
     $("#saveNoteButton").innerHTML = "<span>＋</span> Simpan catatan";
     save(STORAGE.tasks, tasks); save(STORAGE.notes, notes); save(STORAGE.focus, focusData);
     renderTasks(); renderNotes(); updateFocusStats(); updateTimerDisplay();
-    toast("Data LifeOS berhasil direset.", "↻");
+    toast("Semua data LifeOS berhasil dihapus dari browser ini.", "↻");
   }
 
   $$(".nav-link").forEach(link => link.addEventListener("click", () => showPage(link.dataset.target)));
@@ -319,7 +319,7 @@
   $("#notesList").addEventListener("click", handleNoteAction);
   $$(".preset").forEach(button => button.addEventListener("click", () => setTimerMode(Number(button.dataset.minutes))));
   $("#timerStart").addEventListener("click", () => running ? pauseTimer() : startTimer());
-  $("#timerReset").addEventListener("click", () => { pauseTimer(false); timerRemaining = selectedMinutes * 60; updateTimerDisplay(); $("#timerStatus").innerHTML = "<i></i> SIAP KAPAN SAJA"; toast("Timer direset.", "↻"); });
+  $("#timerReset").addEventListener("click", () => { pauseTimer(false); timerRemaining = selectedMinutes * 60; updateTimerDisplay(); $("#timerStatus").innerHTML = "<i></i> SIAP KAPAN SAJA"; toast("Timer berhasil diatur ulang.", "↻"); });
   $("#themeButton").addEventListener("click", () => setTheme(!document.body.classList.contains("light-mode")));
   $("#greetingButton").addEventListener("click", () => toast(`${getGreeting()}! Siap bikin hari ini produktif?`, "✳"));
   $("#resetButton").addEventListener("click", resetAll);
